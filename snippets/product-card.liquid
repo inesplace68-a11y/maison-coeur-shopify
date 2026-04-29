@@ -7,7 +7,7 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign ratio = 1.25
+  assign ratio = 1
   assign lazy_load = lazy | default: true
   assign available = product.available
   assign featured_image = product.featured_image
@@ -23,27 +23,27 @@
     <div class="product-card__media" style="padding-bottom: {{ ratio | times: 100 }}%;">
       {%- if featured_image != blank -%}
         <img
-          src="{{ featured_image | img_url: '600x750', crop: 'center' }}"
+          src="{{ featured_image | img_url: '600x600', crop: 'center' }}"
           srcset="
-            {{ featured_image | img_url: '400x500', crop: 'center' }} 400w,
-            {{ featured_image | img_url: '600x750', crop: 'center' }} 600w,
-            {{ featured_image | img_url: '800x1000', crop: 'center' }} 800w
+            {{ featured_image | img_url: '400x400', crop: 'center' }} 400w,
+            {{ featured_image | img_url: '600x600', crop: 'center' }} 600w,
+            {{ featured_image | img_url: '800x800', crop: 'center' }} 800w
           "
           sizes="(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 25vw"
           alt="{{ featured_image.alt | escape | default: product.title | escape }}"
           class="product-card__image"
           {% if lazy_load %}loading="lazy"{% else %}loading="eager"{% endif %}
           width="600"
-          height="750"
+          height="600"
         >
         {%- if product.images[1] != blank -%}
           <img
-            src="{{ product.images[1] | img_url: '600x750', crop: 'center' }}"
+            src="{{ product.images[1] | img_url: '600x600', crop: 'center' }}"
             alt="{{ product.images[1].alt | escape | default: product.title | escape }}"
             class="product-card__image product-card__image--hover"
             loading="lazy"
             width="600"
-            height="750"
+            height="600"
           >
         {%- endif -%}
       {%- else -%}

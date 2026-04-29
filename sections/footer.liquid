@@ -1,73 +1,28 @@
 <footer class="site-footer" role="contentinfo">
-  <div class="site-footer__inner container">
+  <div class="site-footer__minimal container">
 
-    <div class="site-footer__brand">
-      <p class="site-footer__name">MAISON COEUR</p>
-      <p class="site-footer__tagline">Paris &mdash; Est. 2019</p>
-      {%- if section.settings.description != blank -%}
-        <p class="site-footer__description">{{ section.settings.description }}</p>
-      {%- endif -%}
-    </div>
+    <p class="site-footer__name">MAISON COEUR</p>
+    <p class="site-footer__tagline">Paris &mdash; Est. 2019</p>
 
-    <div class="site-footer__columns">
-
-      <div class="site-footer__col">
-        <h3 class="site-footer__col-title">Collections</h3>
-        <ul class="site-footer__list" role="list">
-          {%- for link in linklists[section.settings.category_menu].links -%}
-            <li><a href="{{ link.url }}" class="site-footer__link">{{ link.title }}</a></li>
-          {%- endfor -%}
-        </ul>
-      </div>
-
-      {%- if section.settings.secondary_menu != blank -%}
-        <div class="site-footer__col">
-          <h3 class="site-footer__col-title">Informations</h3>
-          <ul class="site-footer__list" role="list">
-            {%- for link in linklists[section.settings.secondary_menu].links -%}
-              <li><a href="{{ link.url }}" class="site-footer__link">{{ link.title }}</a></li>
-            {%- endfor -%}
-          </ul>
-        </div>
-      {%- endif -%}
-
-      <div class="site-footer__col">
-        <h3 class="site-footer__col-title">Contact</h3>
-        {%- if section.settings.address != blank -%}
-          <p class="site-footer__text">{{ section.settings.address | newline_to_br }}</p>
-        {%- endif -%}
-        {%- if section.settings.email != blank -%}
-          <a href="mailto:{{ section.settings.email }}" class="site-footer__link site-footer__email">
-            {{ section.settings.email }}
-          </a>
-        {%- endif -%}
-        {%- if section.settings.instagram != blank -%}
-          <a href="https://instagram.com/{{ section.settings.instagram }}" class="site-footer__link" target="_blank" rel="noopener" aria-label="Instagram">
-            Instagram
-          </a>
-        {%- endif -%}
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="site-footer__bottom">
-    <div class="container">
-      <p class="site-footer__copyright">
-        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}.
-        {%- if section.settings.copyright_text != blank -%}
-          &ensp;{{ section.settings.copyright_text }}
-        {%- endif -%}
-      </p>
-      <ul class="site-footer__legal" role="list">
-        {%- for link in linklists['footer'].links -%}
-          <li><a href="{{ link.url }}" class="site-footer__link">{{ link.title }}</a></li>
+    <nav class="site-footer__categories" aria-label="Collections">
+      <ul class="site-footer__cat-list" role="list">
+        {%- for link in linklists[section.settings.category_menu].links -%}
+          <li><a href="{{ link.url }}" class="site-footer__cat-link">{{ link.title }}</a></li>
         {%- endfor -%}
       </ul>
-    </div>
-  </div>
+    </nav>
 
+    {%- if section.settings.email != blank -%}
+      <a href="mailto:{{ section.settings.email }}" class="site-footer__contact">
+        {{ section.settings.email }}
+      </a>
+    {%- endif -%}
+
+    <p class="site-footer__copyright">
+      &copy; {{ 'now' | date: '%Y' }} Maison Coeur
+    </p>
+
+  </div>
 </footer>
 
 {% schema %}
@@ -75,44 +30,15 @@
   "name": "Pied de page",
   "settings": [
     {
-      "type": "textarea",
-      "id": "description",
-      "label": "Description de la boutique",
-      "default": "Mobilier et objets vintage sélectionnés avec soin."
-    },
-    {
       "type": "link_list",
       "id": "category_menu",
       "label": "Menu catégories",
       "default": "main-menu"
     },
     {
-      "type": "link_list",
-      "id": "secondary_menu",
-      "label": "Menu secondaire",
-      "default": "footer"
-    },
-    {
-      "type": "text",
-      "id": "address",
-      "label": "Adresse",
-      "default": "Paris, France"
-    },
-    {
       "type": "text",
       "id": "email",
-      "label": "Email"
-    },
-    {
-      "type": "text",
-      "id": "instagram",
-      "label": "Pseudo Instagram (sans @)"
-    },
-    {
-      "type": "text",
-      "id": "copyright_text",
-      "label": "Texte copyright additionnel",
-      "default": "Tous droits réservés."
+      "label": "Email de contact"
     }
   ]
 }

@@ -18,8 +18,7 @@
   --color-noir:    #1A1814;
   --color-white:   #FFFFFF;
 
-  --font-sans:     'Jost', system-ui, sans-serif;
-  --font-serif:    'Cormorant Garamond', Georgia, serif;
+  --font-sans:     -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, system-ui, sans-serif;
 
   --weight-thin:   200;
   --weight-light:  300;
@@ -991,10 +990,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero {
   position: relative;
-  height: min(85vh, 720px);
+  min-height: 100vh;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero__media {
@@ -1012,7 +1012,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero__image-placeholder {
   width: 100%;
   height: 100%;
-  background: var(--color-pierre);
+  background: #2a2520;
 }
 
 .hero__overlay {
@@ -1028,35 +1028,37 @@ h1, h2, h3, h4, h5, h6 {
   max-width: var(--container-max);
   width: 100%;
   margin: 0 auto;
+  text-align: center;
 }
 
 .hero__eyebrow {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: var(--weight-light);
-  letter-spacing: var(--letter-widest);
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--color-pierre);
-  margin-bottom: 14px;
+  color: rgba(196,184,164,0.85);
+  margin-bottom: 20px;
 }
 
 .hero__heading {
   font-family: var(--font-sans);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
   font-weight: var(--weight-thin);
-  letter-spacing: var(--letter-widest);
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--color-creme);
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   line-height: 1;
 }
 
 .hero__subheading {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.65rem;
   font-weight: var(--weight-light);
-  letter-spacing: var(--letter-wide);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
   color: var(--color-pierre);
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 
 .hero__cta {
@@ -1110,111 +1112,72 @@ h1, h2, h3, h4, h5, h6 {
 .site-footer {
   background: var(--color-noir);
   color: var(--color-pierre);
-  padding-top: 64px;
+  padding: 64px 0 48px;
+  text-align: center;
 }
 
-.site-footer__inner {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 48px clamp(32px, 6vw, 96px);
-  padding-bottom: 48px;
-  border-bottom: 1px solid rgba(255,255,255,0.07);
+.site-footer__minimal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
-
-.site-footer__brand {}
 
 .site-footer__name {
-  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: var(--weight-thin);
-  letter-spacing: var(--letter-widest);
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--color-creme);
-  margin-bottom: 4px;
 }
 
 .site-footer__tagline {
+  font-size: 0.62rem;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+  margin-top: -12px;
+}
+
+.site-footer__categories { margin-top: 8px; }
+
+.site-footer__cat-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+}
+
+.site-footer__cat-link {
+  display: inline-block;
+  padding: 6px 16px;
   font-size: 0.65rem;
   font-weight: var(--weight-light);
   letter-spacing: var(--letter-wide);
   text-transform: uppercase;
-  color: var(--color-bronze);
-  margin-bottom: 20px;
-}
-
-.site-footer__description {
-  font-size: 0.78rem;
-  font-weight: var(--weight-light);
-  line-height: 1.65;
   color: var(--color-pierre);
-  max-width: 220px;
-}
-
-.site-footer__columns {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.site-footer__col-title {
-  font-family: var(--font-sans);
-  font-size: 0.62rem;
-  font-weight: var(--weight-light);
-  letter-spacing: var(--letter-widest);
-  text-transform: uppercase;
-  color: var(--color-creme);
-  margin-bottom: 18px;
-}
-
-.site-footer__list { display: flex; flex-direction: column; gap: 10px; }
-
-.site-footer__link {
-  font-size: 0.75rem;
-  font-weight: var(--weight-light);
-  color: var(--color-pierre);
-  letter-spacing: 0.03em;
   transition: color var(--transition);
-  display: block;
 }
 
-.site-footer__link:hover { color: var(--color-creme); }
+.site-footer__cat-link:hover { color: var(--color-creme); }
 
-.site-footer__text {
-  font-size: 0.75rem;
+.site-footer__contact {
+  font-size: 0.72rem;
   font-weight: var(--weight-light);
+  letter-spacing: 0.05em;
   color: var(--color-pierre);
-  line-height: 1.65;
-  margin-bottom: 10px;
+  transition: color var(--transition);
 }
 
-.site-footer__email { margin-bottom: 10px; }
-
-.site-footer__bottom {
-  padding: 18px 0;
-}
-
-.site-footer__bottom .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+.site-footer__contact:hover { color: var(--color-creme); }
 
 .site-footer__copyright {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: var(--weight-light);
-  letter-spacing: 0.03em;
-  color: rgba(196,184,164,0.5);
-}
-
-.site-footer__legal {
-  display: flex;
-  gap: 20px;
-}
-
-.site-footer__legal .site-footer__link {
-  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: rgba(196,184,164,0.4);
+  margin-top: 16px;
 }
 
 /* --- Cart Drawer -------------------------------------------- */
@@ -1664,9 +1627,6 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 1100px) {
   .product-grid--4-col { grid-template-columns: repeat(3, 1fr); }
-
-  .site-footer__columns { grid-template-columns: repeat(2, 1fr); }
-  .site-footer__inner { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -1708,7 +1668,6 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: space-between;
   }
 
-  .site-footer__columns { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 480px) {
@@ -1719,6 +1678,5 @@ h1, h2, h3, h4, h5, h6 {
   .product-gallery__thumbs { gap: 6px; }
   .product-gallery__thumb { width: 54px; height: 68px; }
 
-  .site-footer__columns { grid-template-columns: 1fr; }
-  .site-footer__bottom .container { flex-direction: column; align-items: flex-start; }
+  .site-footer__cat-list { gap: 4px; }
 }
