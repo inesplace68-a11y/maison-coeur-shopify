@@ -1,11 +1,11 @@
 <header class="site-header" role="banner" data-header>
-  <div class="site-header__inner container">
 
+  <div class="site-header__top">
     <button class="site-header__mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="MobileMenu">
-      <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1">
-        <line x1="0" y1="1" x2="22" y2="1"/>
-        <line x1="0" y1="7" x2="22" y2="7"/>
-        <line x1="0" y1="13" x2="22" y2="13"/>
+      <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1">
+        <line x1="0" y1="1" x2="20" y2="1"/>
+        <line x1="0" y1="6" x2="20" y2="6"/>
+        <line x1="0" y1="11" x2="20" y2="11"/>
       </svg>
     </button>
 
@@ -29,32 +29,9 @@
       </a>
     </div>
 
-    <nav class="site-nav" id="SiteNav" role="navigation" aria-label="Navigation principale">
-      <ul class="site-nav__list" role="list">
-        {%- for link in linklists[section.settings.menu].links -%}
-          <li class="site-nav__item" role="none">
-            <a
-              href="{{ link.url }}"
-              class="site-nav__link{% if link.active %} is-active{% endif %}"
-              role="menuitem"
-              {%- if link.active %} aria-current="page"{% endif -%}
-            >
-              {{- link.title -}}
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </nav>
-
     <div class="site-header__actions">
-      <a href="{{ routes.search_url }}" class="site-header__action" aria-label="Rechercher">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-          <circle cx="10.5" cy="10.5" r="7.5"/>
-          <line x1="21" y1="21" x2="15.8" y2="15.8"/>
-        </svg>
-      </a>
       <button class="site-header__action site-header__cart-btn" aria-label="Ouvrir le panier" data-cart-toggle>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
           <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
           <line x1="3" y1="6" x2="21" y2="6"/>
           <path d="M16 10a4 4 0 01-8 0"/>
@@ -64,35 +41,28 @@
         </span>
       </button>
     </div>
-
   </div>
+
+  <nav class="category-nav" id="CategoryNav" role="navigation" aria-label="Navigation par catégories">
+    <div class="category-nav__inner">
+      <ul class="category-nav__list" role="list">
+        {%- for link in linklists[section.settings.category_menu].links -%}
+          <li class="category-nav__item" role="none">
+            <a
+              href="{{ link.url }}"
+              class="category-nav__link{% if link.active %} is-active{% endif %}"
+              role="menuitem"
+              {%- if link.active %} aria-current="page"{% endif -%}
+            >
+              {{- link.title -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </nav>
+
 </header>
-
-<nav class="category-nav" id="CategoryNav" role="navigation" aria-label="Navigation par catégories">
-  <div class="category-nav__inner container">
-    <ul class="category-nav__list" role="list">
-      <li class="category-nav__item" role="none">
-        <a href="{{ routes.all_products_collection_url }}"
-           class="category-nav__link{% unless template == 'collection' %} is-active{% endunless %}"
-           role="menuitem">
-          Tout
-        </a>
-      </li>
-      {%- for link in linklists[section.settings.category_menu].links -%}
-        <li class="category-nav__item" role="none">
-          <a
-            href="{{ link.url }}"
-            class="category-nav__link{% if link.active %} is-active{% endif %}"
-            role="menuitem"
-            {%- if link.active %} aria-current="page"{% endif -%}
-          >
-            {{- link.title -}}
-          </a>
-        </li>
-      {%- endfor -%}
-    </ul>
-  </div>
-</nav>
 
 <div class="mobile-menu" id="MobileMenu" aria-hidden="true">
   <div class="mobile-menu__overlay" data-menu-overlay></div>
@@ -107,15 +77,19 @@
     </div>
     <nav class="mobile-menu__nav">
       <ul class="mobile-menu__list" role="list">
-        <li><a href="{{ routes.all_products_collection_url }}" class="mobile-menu__link">Tout</a></li>
         {%- for link in linklists[section.settings.category_menu].links -%}
-          <li><a href="{{ link.url }}" class="mobile-menu__link{% if link.active %} is-active{% endif %}">{{ link.title }}</a></li>
+          <li>
+            <a href="{{ link.url }}" class="mobile-menu__link{% if link.active %} is-active{% endif %}">
+              {{- link.title -}}
+            </a>
+          </li>
         {%- endfor -%}
       </ul>
     </nav>
     <div class="mobile-menu__footer">
-      <a href="{{ routes.search_url }}" class="mobile-menu__link">Rechercher</a>
-      <a href="{{ routes.cart_url }}" class="mobile-menu__link">Panier ({{ cart.item_count }})</a>
+      <a href="{{ routes.cart_url }}" class="mobile-menu__link">
+        Panier ({{ cart.item_count }})
+      </a>
     </div>
   </div>
 </div>
@@ -128,23 +102,6 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Logo (laissez vide pour le nom textuel)"
-    },
-    {
-      "type": "range",
-      "id": "logo_width",
-      "label": "Largeur du logo",
-      "min": 80,
-      "max": 300,
-      "step": 10,
-      "default": 180,
-      "unit": "px"
-    },
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Menu principal",
-      "default": "main-menu",
-      "info": "Liens secondaires (Contact, À propos…)"
     },
     {
       "type": "link_list",

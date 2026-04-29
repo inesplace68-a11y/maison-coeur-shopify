@@ -1,0 +1,61 @@
+<section class="conciergerie-page" aria-labelledby="ConciergeTitle">
+  <div class="conciergerie-page__inner">
+
+    <p class="conciergerie-page__eyebrow">Service exclusif</p>
+
+    <h1 class="conciergerie-page__title" id="ConciergeTitle">
+      {%- if section.settings.title != blank -%}
+        {{ section.settings.title }}
+      {%- else -%}
+        Service de curation sur mesure
+      {%- endif -%}
+    </h1>
+
+    <p class="conciergerie-page__subtitle">
+      {%- if section.settings.subtitle != blank -%}
+        {{ section.settings.subtitle }}
+      {%- else -%}
+        Nous sélectionnons pour vous des pièces uniques issues des plus belles maisons européennes. Un accompagnement personnalisé, du repérage à la livraison, pour que chaque objet trouve sa place juste.
+      {%- endif -%}
+    </p>
+
+    <a
+      href="{{ section.settings.cta_url | default: '/pages/contact' }}"
+      class="btn conciergerie-page__cta"
+    >
+      {{ section.settings.cta_label | default: 'Réserver une consultation' }}
+    </a>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Conciergerie",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Service de curation sur mesure"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "Nous sélectionnons pour vous des pièces uniques issues des plus belles maisons européennes. Un accompagnement personnalisé, du repérage à la livraison, pour que chaque objet trouve sa place juste."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texte du bouton",
+      "default": "Réserver une consultation"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Lien du bouton"
+    }
+  ]
+}
+{% endschema %}

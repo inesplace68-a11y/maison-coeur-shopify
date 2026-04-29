@@ -4,10 +4,16 @@
       "type": "hero-banner",
       "settings": {
         "show_hero": true,
-        "eyebrow": "Brocante de caractère",
+        "eyebrow": "",
         "heading": "MAISON COEUR",
         "subheading": "Paris — Est. 2019",
-        "overlay_opacity": 30
+        "overlay_opacity": 0
+      }
+    },
+    "tagline": {
+      "type": "tagline",
+      "settings": {
+        "text": "Ici, les coups de cœur durent pour toujours."
       }
     },
     "featured_all": {
@@ -20,5 +26,5 @@
       }
     }
   },
-  "order": ["hero", "featured_all"]
+  "order": ["hero", "tagline", "featured_all"]
 }

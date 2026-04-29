@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-conciergerie",
+      "settings": {
+        "title": "Service de curation sur mesure",
+        "subtitle": "Nous sélectionnons pour vous des pièces uniques issues des plus belles maisons européennes. Un accompagnement personnalisé, du repérage à la livraison, pour que chaque objet trouve sa place juste.",
+        "cta_label": "Réserver une consultation"
+      }
+    }
+  },
+  "order": ["main"]
+}

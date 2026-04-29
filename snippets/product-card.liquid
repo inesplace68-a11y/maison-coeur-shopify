@@ -20,7 +20,7 @@
   data-product-id="{{ product.id }}"
 >
   <a href="{{ product.url }}" class="product-card__link" tabindex="-1" aria-hidden="true">
-    <div class="product-card__media" style="padding-bottom: {{ ratio | times: 100 }}%;">
+    <div class="product-card__media">
       {%- if featured_image != blank -%}
         <img
           src="{{ featured_image | img_url: '600x600', crop: 'center' }}"
