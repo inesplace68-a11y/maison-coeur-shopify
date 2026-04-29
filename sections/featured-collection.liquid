@@ -1,0 +1,87 @@
+{%- liquid
+  assign featured_collection = collections[section.settings.collection]
+  assign products_to_show = section.settings.products_to_show | default: 8
+  assign columns = section.settings.columns | default: 4
+-%}
+
+{%- if featured_collection != blank and featured_collection.products.size > 0 -%}
+<section class="featured-collection" aria-labelledby="FeaturedCollectionTitle-{{ section.id }}">
+
+  <div class="featured-collection__header container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="featured-collection__title" id="FeaturedCollectionTitle-{{ section.id }}">
+        {{ section.settings.heading }}
+      </h2>
+    {%- else -%}
+      <h2 class="featured-collection__title" id="FeaturedCollectionTitle-{{ section.id }}">
+        {{ featured_collection.title }}
+      </h2>
+    {%- endif -%}
+    {%- if section.settings.show_view_all -%}
+      <a href="{{ featured_collection.url }}" class="featured-collection__view-all">
+        Voir tout
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12,5 19,12 12,19"/>
+        </svg>
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="product-grid container product-grid--{{ columns }}-col" data-product-grid>
+    {%- for product in featured_collection.products limit: products_to_show -%}
+      {%- render 'product-card', product: product, lazy: forloop.index > 4 -%}
+    {%- endfor -%}
+  </div>
+
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection mise en avant",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre (laissez vide pour le nom de la collection)"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Nombre de produits",
+      "min": 4,
+      "max": 16,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Colonnes",
+      "options": [
+        { "value": "2", "label": "2 colonnes" },
+        { "value": "3", "label": "3 colonnes" },
+        { "value": "4", "label": "4 colonnes" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Afficher « Voir tout »",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection mise en avant"
+    }
+  ]
+}
+{% endschema %}

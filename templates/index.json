@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "show_hero": true,
+        "eyebrow": "Brocante de caractère",
+        "heading": "MAISON COEUR",
+        "subheading": "Paris — Est. 2019",
+        "overlay_opacity": 30
+      }
+    },
+    "featured_all": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Nouvelles arrivées",
+        "products_to_show": 8,
+        "columns": "4",
+        "show_view_all": true
+      }
+    }
+  },
+  "order": ["hero", "featured_all"]
+}

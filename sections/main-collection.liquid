@@ -1,0 +1,148 @@
+{%- liquid
+  assign products_per_page = section.settings.products_per_page | default: 24
+  assign columns = section.settings.columns | default: 3
+-%}
+
+{%- paginate collection.products by section.settings.products_per_page -%}
+<div class="collection-page" data-section-id="{{ section.id }}" data-section-type="collection">
+
+  <div class="collection-toolbar container">
+
+    <div class="collection-toolbar__left">
+      {%- if collection.title -%}
+        <h1 class="collection-toolbar__title">{{ collection.title }}</h1>
+      {%- endif -%}
+      <span class="collection-toolbar__count" aria-live="polite">
+        <span data-product-count>{{ collection.products_count }}</span> pièce{% if collection.products_count != 1 %}s{% endif %}
+      </span>
+    </div>
+
+    <div class="collection-toolbar__right">
+
+      <div class="availability-toggle" role="group" aria-label="Filtrer la disponibilité">
+        <label class="availability-toggle__label" for="AvailabilityToggle">
+          <span class="availability-toggle__text">Disponible immédiatement</span>
+          <button
+            class="availability-toggle__btn"
+            id="AvailabilityToggle"
+            role="switch"
+            aria-checked="false"
+            aria-label="Afficher uniquement les articles disponibles immédiatement"
+            data-availability-toggle
+          >
+            <span class="availability-toggle__track">
+              <span class="availability-toggle__thumb"></span>
+            </span>
+          </button>
+        </label>
+      </div>
+
+      <div class="collection-sort">
+        <label class="collection-sort__label" for="SortBy">Trier par</label>
+        <select name="sort_by" id="SortBy" class="collection-sort__select" data-sort-select>
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option
+              value="{{ option.value }}"
+              {% if option.value == sort_by %}selected{% endif %}
+            >
+              {%- case option.name -%}
+                {%- when 'Featured' -%}Mis en avant
+                {%- when 'Best selling' -%}Meilleures ventes
+                {%- when 'Alphabetically, A-Z' -%}Nom A-Z
+                {%- when 'Alphabetically, Z-A' -%}Nom Z-A
+                {%- when 'Price, low to high' -%}Prix croissant
+                {%- when 'Price, high to low' -%}Prix décroissant
+                {%- when 'Date, new to old' -%}Plus récents
+                {%- when 'Date, old to new' -%}Plus anciens
+                {%- else -%}{{ option.name }}
+              {%- endcase -%}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  {%- if collection.products.size == 0 -%}
+    <div class="collection-empty container">
+      <p class="collection-empty__text">Aucun article dans cette collection pour le moment.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">Voir toutes les pièces</a>
+    </div>
+  {%- else -%}
+
+    <div
+      class="product-grid container product-grid--{{ columns }}-col"
+      data-product-grid
+      aria-label="Grille de produits"
+    >
+      {%- for product in collection.products -%}
+        {%- render 'product-card',
+          product: product,
+          lazy: forloop.index > 4,
+          show_vendor: section.settings.show_vendor
+        -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div class="pagination container" role="navigation" aria-label="Pagination">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="pagination__prev" aria-label="Page précédente">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <polyline points="15,18 9,12 15,6"/>
+            </svg>
+            Précédent
+          </a>
+        {%- endif -%}
+        <span class="pagination__info">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="pagination__next" aria-label="Page suivante">
+            Suivant
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <polyline points="9,18 15,12 9,6"/>
+            </svg>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  {%- endif -%}
+
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Produits par page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Colonnes (bureau)",
+      "options": [
+        { "value": "2", "label": "2 colonnes" },
+        { "value": "3", "label": "3 colonnes" },
+        { "value": "4", "label": "4 colonnes" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Afficher le fournisseur",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

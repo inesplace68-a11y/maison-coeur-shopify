@@ -1,0 +1,98 @@
+{
+  "general": {
+    "search": {
+      "search": "Rechercher",
+      "search_for": "Rechercher sur {{ shop_name }}",
+      "no_results": "Aucun résultat pour \"{{ terms }}\"",
+      "submit": "Rechercher",
+      "placeholder": "Rechercher…"
+    },
+    "currency": {
+      "format": "{{ amount }} €"
+    },
+    "newsletter_confirmation": "Merci pour votre inscription !"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Pièce vendue",
+      "unavailable": "Indisponible",
+      "available": "Disponible immédiatement",
+      "quantity": {
+        "label": "Quantité",
+        "increase": "Augmenter la quantité pour {{ product }}",
+        "decrease": "Diminuer la quantité pour {{ product }}"
+      },
+      "description": "Description",
+      "share": "Partager",
+      "wishlisted": "Ajouté aux favoris",
+      "vendor": "Marque",
+      "sku": "Référence",
+      "regular_price": "Prix habituel",
+      "sale_price": "Prix soldé",
+      "unit_price": "Prix unitaire",
+      "per": "par",
+      "shipping": "Les frais de port sont calculés lors du paiement.",
+      "compare_at": "Prix habituel"
+    },
+    "general": {
+      "items_with_count": {
+        "one": "{{ count }} article",
+        "other": "{{ count }} articles"
+      },
+      "added_to_cart": "{{ title }} ajouté au panier"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Panier",
+      "empty": "Votre panier est vide.",
+      "note": "Note pour votre commande",
+      "subtotal": "Sous-total",
+      "savings": "Économies",
+      "shipping": "Livraison",
+      "taxes": "Taxes",
+      "checkout": "Commander",
+      "continue_browsing": "Continuer mes achats",
+      "shipping_at_checkout": "Livraison et taxes calculées à la commande",
+      "item_count": {
+        "one": "{{ count }} article",
+        "other": "{{ count }} articles"
+      },
+      "remove": "Retirer",
+      "quantity": "Quantité",
+      "price": "Prix",
+      "total": "Total"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Toutes nos pièces",
+      "items_with_count": {
+        "one": "{{ count }} pièce",
+        "other": "{{ count }} pièces"
+      }
+    }
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "current_page": "Page {{ page }} sur {{ total }}"
+  },
+  "sections": {
+    "header": {
+      "search": "Rechercher",
+      "menu": "Menu",
+      "cart": "Panier",
+      "account": "Mon compte"
+    },
+    "footer": {
+      "social": "Réseaux sociaux"
+    }
+  },
+  "errors": {
+    "not_found": "Page introuvable",
+    "general": "Une erreur s'est produite."
+  }
+}

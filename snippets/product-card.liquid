@@ -1,0 +1,92 @@
+{%- comment -%}
+  Renders a product card for grids.
+  Accepts:
+    - product: {Object} Product Liquid object
+    - lazy: {Boolean} Lazy load image (default true)
+    - show_vendor: {Boolean} Show vendor name
+{%- endcomment -%}
+
+{%- liquid
+  assign ratio = 1.25
+  assign lazy_load = lazy | default: true
+  assign available = product.available
+  assign featured_image = product.featured_image
+  assign first_variant = product.selected_or_first_available_variant
+-%}
+
+<article
+  class="product-card{% unless available %} product-card--sold-out{% endunless %}"
+  data-product-available="{{ available }}"
+  data-product-id="{{ product.id }}"
+>
+  <a href="{{ product.url }}" class="product-card__link" tabindex="-1" aria-hidden="true">
+    <div class="product-card__media" style="padding-bottom: {{ ratio | times: 100 }}%;">
+      {%- if featured_image != blank -%}
+        <img
+          src="{{ featured_image | img_url: '600x750', crop: 'center' }}"
+          srcset="
+            {{ featured_image | img_url: '400x500', crop: 'center' }} 400w,
+            {{ featured_image | img_url: '600x750', crop: 'center' }} 600w,
+            {{ featured_image | img_url: '800x1000', crop: 'center' }} 800w
+          "
+          sizes="(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          alt="{{ featured_image.alt | escape | default: product.title | escape }}"
+          class="product-card__image"
+          {% if lazy_load %}loading="lazy"{% else %}loading="eager"{% endif %}
+          width="600"
+          height="750"
+        >
+        {%- if product.images[1] != blank -%}
+          <img
+            src="{{ product.images[1] | img_url: '600x750', crop: 'center' }}"
+            alt="{{ product.images[1].alt | escape | default: product.title | escape }}"
+            class="product-card__image product-card__image--hover"
+            loading="lazy"
+            width="600"
+            height="750"
+          >
+        {%- endif -%}
+      {%- else -%}
+        <div class="product-card__image-placeholder">
+          <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="80" fill="#C4B8A4" opacity="0.3"/>
+            <text x="50" y="45" text-anchor="middle" fill="#8C6D3F" font-size="10" font-family="Jost" letter-spacing="2">PHOTO</text>
+          </svg>
+        </div>
+      {%- endif -%}
+
+      {%- unless available -%}
+        <div class="product-card__badge product-card__badge--sold">Vendu</div>
+      {%- endunless -%}
+
+      {%- if product.compare_at_price > product.price and available -%}
+        <div class="product-card__badge product-card__badge--sale">Soldé</div>
+      {%- endif -%}
+    </div>
+  </a>
+
+  <div class="product-card__info">
+    {%- if show_vendor and product.vendor != blank -%}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+
+    <h2 class="product-card__title">
+      <a href="{{ product.url }}" class="product-card__title-link">{{ product.title }}</a>
+    </h2>
+
+    <div class="product-card__price-wrap">
+      {%- if product.compare_at_price > product.price -%}
+        <s class="product-card__price product-card__price--compare">
+          {{- product.compare_at_price | money -}}
+        </s>
+      {%- endif -%}
+      <span class="product-card__price{% if product.compare_at_price > product.price %} product-card__price--sale{% endif %}">
+        {%- if product.price_varies -%}
+          À partir de&nbsp;{{ product.price_min | money }}
+        {%- else -%}
+          {{- product.price | money -}}
+        {%- endif -%}
+      </span>
+    </div>
+  </div>
+</article>

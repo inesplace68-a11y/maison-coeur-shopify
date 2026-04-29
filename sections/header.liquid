@@ -1,0 +1,158 @@
+<header class="site-header" role="banner" data-header>
+  <div class="site-header__inner container">
+
+    <button class="site-header__mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="MobileMenu">
+      <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1">
+        <line x1="0" y1="1" x2="22" y2="1"/>
+        <line x1="0" y1="7" x2="22" y2="7"/>
+        <line x1="0" y1="13" x2="22" y2="13"/>
+      </svg>
+    </button>
+
+    <div class="site-header__logo">
+      <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name }}">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | img_url: '400x' }}"
+            alt="{{ shop.name }}"
+            class="site-header__logo-image"
+            width="{{ section.settings.logo.width }}"
+            height="{{ section.settings.logo.height }}"
+            loading="eager"
+          >
+        {%- else -%}
+          <div class="site-header__logo-text">
+            <span class="site-header__shop-name">MAISON COEUR</span>
+            <span class="site-header__shop-sub">Paris&ensp;&mdash;&ensp;Est. 2019</span>
+          </div>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="site-nav" id="SiteNav" role="navigation" aria-label="Navigation principale">
+      <ul class="site-nav__list" role="list">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li class="site-nav__item" role="none">
+            <a
+              href="{{ link.url }}"
+              class="site-nav__link{% if link.active %} is-active{% endif %}"
+              role="menuitem"
+              {%- if link.active %} aria-current="page"{% endif -%}
+            >
+              {{- link.title -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="{{ routes.search_url }}" class="site-header__action" aria-label="Rechercher">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="10.5" cy="10.5" r="7.5"/>
+          <line x1="21" y1="21" x2="15.8" y2="15.8"/>
+        </svg>
+      </a>
+      <button class="site-header__action site-header__cart-btn" aria-label="Ouvrir le panier" data-cart-toggle>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="site-header__cart-count" data-cart-count aria-label="{{ cart.item_count }} articles">
+          {{- cart.item_count -}}
+        </span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<nav class="category-nav" id="CategoryNav" role="navigation" aria-label="Navigation par catégories">
+  <div class="category-nav__inner container">
+    <ul class="category-nav__list" role="list">
+      <li class="category-nav__item" role="none">
+        <a href="{{ routes.all_products_collection_url }}"
+           class="category-nav__link{% unless template == 'collection' %} is-active{% endunless %}"
+           role="menuitem">
+          Tout
+        </a>
+      </li>
+      {%- for link in linklists[section.settings.category_menu].links -%}
+        <li class="category-nav__item" role="none">
+          <a
+            href="{{ link.url }}"
+            class="category-nav__link{% if link.active %} is-active{% endif %}"
+            role="menuitem"
+            {%- if link.active %} aria-current="page"{% endif -%}
+          >
+            {{- link.title -}}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="MobileMenu" aria-hidden="true">
+  <div class="mobile-menu__overlay" data-menu-overlay></div>
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__header">
+      <span class="mobile-menu__title">MAISON COEUR</span>
+      <button class="mobile-menu__close" aria-label="Fermer le menu" data-menu-close>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav">
+      <ul class="mobile-menu__list" role="list">
+        <li><a href="{{ routes.all_products_collection_url }}" class="mobile-menu__link">Tout</a></li>
+        {%- for link in linklists[section.settings.category_menu].links -%}
+          <li><a href="{{ link.url }}" class="mobile-menu__link{% if link.active %} is-active{% endif %}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="{{ routes.search_url }}" class="mobile-menu__link">Rechercher</a>
+      <a href="{{ routes.cart_url }}" class="mobile-menu__link">Panier ({{ cart.item_count }})</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "En-tête",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo (laissez vide pour le nom textuel)"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Largeur du logo",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "default": 180,
+      "unit": "px"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu principal",
+      "default": "main-menu",
+      "info": "Liens secondaires (Contact, À propos…)"
+    },
+    {
+      "type": "link_list",
+      "id": "category_menu",
+      "label": "Menu catégories",
+      "default": "main-menu",
+      "info": "Mobilier, Objets, Bronzes, Marbres, Miroirs"
+    }
+  ]
+}
+{% endschema %}

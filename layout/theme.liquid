@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>
+    {%- if template == 'index' -%}
+      {{ shop.name }} — Paris&nbsp;Est. 2019
+    {%- elsif template == 'product' -%}
+      {{ product.title | escape }} — {{ shop.name }}
+    {%- elsif template == 'collection' -%}
+      {{ collection.title | escape }} — {{ shop.name }}
+    {%- elsif template == 'page' -%}
+      {{ page.title | escape }} — {{ shop.name }}
+    {%- elsif template == 'cart' -%}
+      Panier — {{ shop.name }}
+    {%- else -%}
+      {{ page_title | escape }} — {{ shop.name }}
+    {%- endif -%}
+  </title>
+
+  <meta name="description" content="{{ page_description | default: shop.description | escape }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
+  {%- endif -%}
+
+  {{ content_for_header }}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+</head>
+
+<body id="MainBody" class="template-{{ template | replace: '.', '-' | replace: '/', '-' }}" data-cart-count="{{ cart.item_count }}">
+
+  {%- section 'announcement-bar' -%}
+  {%- section 'header' -%}
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {%- section 'footer' -%}
+
+  <div id="CartDrawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-label="Panier">
+    <div class="cart-drawer__overlay"></div>
+    <div class="cart-drawer__inner">
+      <div class="cart-drawer__header">
+        <h2 class="cart-drawer__title">Panier</h2>
+        <button class="cart-drawer__close" aria-label="Fermer le panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-drawer__items" id="CartItems"></div>
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>Sous-total</span>
+          <span id="CartSubtotal">{{ cart.total_price | money }}</span>
+        </div>
+        <a href="{{ routes.cart_url }}" class="btn btn--full">Voir le panier</a>
+        <a href="/checkout" class="btn btn--primary btn--full">Commander</a>
+        <p class="cart-drawer__note">Livraison et taxes calculées à la commande</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+  </script>
+
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

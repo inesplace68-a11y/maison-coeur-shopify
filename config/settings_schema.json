@@ -1,0 +1,100 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Maison Coeur",
+    "theme_version": "1.0.0",
+    "theme_author": "Maison Coeur",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Fond principal",
+        "default": "#F5F0E8"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Texte principal",
+        "default": "#1A1814"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Couleur accent (bronze)",
+        "default": "#8C6D3F"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Couleur secondaire (pierre)",
+        "default": "#C4B8A4"
+      }
+    ]
+  },
+  {
+    "name": "Typographie",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Police des titres",
+        "default": "jost_n2"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Police du corps",
+        "default": "jost_n3"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Format recommandé : 32x32 px, .png ou .ico"
+      }
+    ]
+  },
+  {
+    "name": "Réseaux sociaux",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "info": "URL complète de votre profil Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook",
+        "info": "URL complète de votre page Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest",
+        "info": "URL complète de votre profil Pinterest"
+      }
+    ]
+  },
+  {
+    "name": "Avancé",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "custom_css",
+        "label": "CSS personnalisé"
+      }
+    ]
+  }
+]

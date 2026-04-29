@@ -1,0 +1,111 @@
+<div class="cart-page container" id="CartPage">
+
+  <h1 class="cart-page__title">Votre panier</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-page__empty">
+      <p class="cart-page__empty-text">Votre panier est vide.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">Découvrir nos pièces</a>
+    </div>
+
+  {%- else -%}
+
+    {%- form 'cart', cart, id: 'CartPageForm' -%}
+      <div class="cart-page__layout">
+
+        <div class="cart-page__items">
+          {%- for item in cart.items -%}
+            <div class="cart-item" data-cart-item data-key="{{ item.key }}">
+
+              <a href="{{ item.url }}" class="cart-item__image-link">
+                {%- if item.image -%}
+                  <img
+                    src="{{ item.image | img_url: '200x' }}"
+                    alt="{{ item.image.alt | escape | default: item.product.title | escape }}"
+                    class="cart-item__image"
+                    width="100"
+                    height="125"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </a>
+
+              <div class="cart-item__details">
+                <div class="cart-item__header">
+                  <div>
+                    <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                    {%- unless item.variant.title == 'Default Title' -%}
+                      <p class="cart-item__variant">{{ item.variant.title }}</p>
+                    {%- endunless -%}
+                  </div>
+                  <div class="cart-item__price-group">
+                    {%- if item.original_line_price != item.final_line_price -%}
+                      <s class="cart-item__original-price">{{ item.original_line_price | money }}</s>
+                    {%- endif -%}
+                    <span class="cart-item__price">{{ item.final_line_price | money }}</span>
+                  </div>
+                </div>
+
+                <div class="cart-item__footer">
+                  <div class="cart-item__quantity">
+                    <button
+                      type="button"
+                      class="cart-item__qty-btn"
+                      data-qty-decrease
+                      aria-label="Diminuer la quantité"
+                    >−</button>
+                    <input
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      class="cart-item__qty-input"
+                      data-qty-input
+                      aria-label="Quantité"
+                    >
+                    <button
+                      type="button"
+                      class="cart-item__qty-btn"
+                      data-qty-increase
+                      aria-label="Augmenter la quantité"
+                    >+</button>
+                  </div>
+                  <button
+                    type="button"
+                    class="cart-item__remove"
+                    data-remove-item
+                    data-item-key="{{ item.key }}"
+                    aria-label="Retirer {{ item.product.title | escape }} du panier"
+                  >
+                    Retirer
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="cart-page__summary">
+          <div class="cart-summary">
+            <h2 class="cart-summary__title">Récapitulatif</h2>
+            <div class="cart-summary__row">
+              <span>Sous-total</span>
+              <span id="CartPageSubtotal">{{ cart.total_price | money }}</span>
+            </div>
+            <p class="cart-summary__note">Livraison et taxes calculées lors du paiement</p>
+            <button type="submit" name="checkout" class="btn btn--primary btn--full cart-summary__checkout">
+              Passer commande
+            </button>
+            <a href="{{ routes.all_products_collection_url }}" class="cart-summary__continue">
+              Continuer mes achats
+            </a>
+          </div>
+        </div>
+
+      </div>
+    {%- endform -%}
+
+  {%- endif -%}
+
+</div>

@@ -1,0 +1,36 @@
+{
+  "current": {
+    "color_background": "#F5F0E8",
+    "color_text": "#1A1814",
+    "color_accent": "#8C6D3F",
+    "color_secondary": "#C4B8A4",
+    "custom_css": "",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "show_announcement": true,
+          "text": "Livraison soignée sous 48h — Paris & France métropolitaine"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "main-menu",
+          "category_menu": "categories"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "description": "Mobilier et objets vintage sélectionnés avec soin.",
+          "category_menu": "categories",
+          "secondary_menu": "footer",
+          "address": "Paris, France",
+          "copyright_text": "Tous droits réservés."
+        }
+      }
+    }
+  },
+  "presets": {}
+}

@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_details": true,
+        "show_period": true,
+        "show_origin": true,
+        "show_condition": true,
+        "show_related_products": true
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,295 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_images = product.images
+-%}
+
+<div class="product-page container" data-section-id="{{ section.id }}" data-section-type="product" data-product-id="{{ product.id }}">
+
+  <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb__list" role="list">
+      <li class="breadcrumb__item">
+        <a href="{{ routes.root_url }}" class="breadcrumb__link">Accueil</a>
+      </li>
+      {%- if collection -%}
+        <li class="breadcrumb__item" aria-hidden="true">
+          <span class="breadcrumb__sep">/</span>
+        </li>
+        <li class="breadcrumb__item">
+          <a href="{{ collection.url }}" class="breadcrumb__link">{{ collection.title }}</a>
+        </li>
+      {%- endif -%}
+      <li class="breadcrumb__item" aria-hidden="true">
+        <span class="breadcrumb__sep">/</span>
+      </li>
+      <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+        {{ product.title }}
+      </li>
+    </ol>
+  </nav>
+
+  <div class="product-layout">
+
+    <div class="product-gallery" id="ProductGallery">
+
+      <div class="product-gallery__main" data-gallery-main>
+        {%- if product_images.size > 0 -%}
+          {%- for image in product_images -%}
+            <div
+              class="product-gallery__slide{% if forloop.first %} is-active{% endif %}"
+              data-slide-index="{{ forloop.index0 }}"
+            >
+              <img
+                src="{{ image | img_url: '900x' }}"
+                srcset="
+                  {{ image | img_url: '600x' }} 600w,
+                  {{ image | img_url: '900x' }} 900w,
+                  {{ image | img_url: '1200x' }} 1200w
+                "
+                sizes="(max-width: 768px) 100vw, 55vw"
+                alt="{{ image.alt | escape | default: product.title | escape }}"
+                class="product-gallery__image"
+                {% if forloop.first %}loading="eager"{% else %}loading="lazy"{% endif %}
+                width="{{ image.width }}"
+                height="{{ image.height }}"
+              >
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="product-gallery__placeholder">
+            <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="500" fill="#C4B8A4" opacity="0.3"/>
+            </svg>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if product_images.size > 1 -%}
+        <div class="product-gallery__thumbs" data-gallery-thumbs role="list" aria-label="Images du produit">
+          {%- for image in product_images -%}
+            <button
+              class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+              data-thumb-index="{{ forloop.index0 }}"
+              aria-label="Image {{ forloop.index }}"
+              {% if forloop.first %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}
+            >
+              <img
+                src="{{ image | img_url: '150x' }}"
+                alt="{{ image.alt | escape | default: product.title | escape }}"
+                loading="lazy"
+                width="150"
+                height="188"
+              >
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <div class="product-details" id="ProductDetails">
+
+      {%- if product.vendor != blank -%}
+        <p class="product-details__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+
+      <h1 class="product-details__title">{{ product.title }}</h1>
+
+      <div class="product-details__price" id="ProductPrice" data-product-price>
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <s class="product-details__compare-price">{{ current_variant.compare_at_price | money }}</s>
+        {%- endif -%}
+        <span class="product-details__price-value">{{ current_variant.price | money }}</span>
+      </div>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- form 'product', product, id: 'ProductForm', data-product-form: '' -%}
+          {%- for option in product.options_with_values -%}
+            <div class="product-option">
+              <label class="product-option__label" for="Option-{{ forloop.index }}">{{ option.name }}</label>
+              <div class="product-option__values" role="group" aria-label="{{ option.name }}">
+                {%- for value in option.values -%}
+                  {%- liquid
+                    assign variant_for_value = product.variants | where: "option1", value | first
+                    if option.position == 2
+                      assign variant_for_value = product.variants | where: "option2", value | first
+                    elsif option.position == 3
+                      assign variant_for_value = product.variants | where: "option3", value | first
+                    endif
+                  -%}
+                  <input
+                    type="radio"
+                    id="Option-{{ forloop.parentloop.index }}-{{ forloop.index }}"
+                    name="options[{{ option.name | escape }}]"
+                    value="{{ value | escape }}"
+                    class="product-option__radio"
+                    {% if option.selected_value == value %}checked{% endif %}
+                    {% unless variant_for_value.available %}disabled{% endunless %}
+                    data-option-position="{{ option.position }}"
+                  >
+                  <label
+                    for="Option-{{ forloop.parentloop.index }}-{{ forloop.index }}"
+                    class="product-option__value{% unless variant_for_value.available %} product-option__value--unavailable{% endunless %}"
+                  >
+                    {{ value }}
+                  </label>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+        {%- endform -%}
+      {%- endunless -%}
+
+      <div class="product-details__availability" id="ProductAvailability">
+        {%- if current_variant.available -%}
+          <span class="product-details__available">
+            <span class="product-details__available-dot"></span>
+            Disponible immédiatement
+          </span>
+        {%- else -%}
+          <span class="product-details__unavailable">Pièce vendue</span>
+        {%- endif -%}
+      </div>
+
+      {%- form 'product', product, id: 'AddToCartForm', data-add-to-cart-form: '' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-add>
+        <button
+          type="submit"
+          class="btn btn--primary btn--full product-details__add-to-cart"
+          data-add-to-cart
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          {%- if current_variant.available -%}
+            Ajouter au panier
+          {%- else -%}
+            Pièce vendue
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <div class="product-details__description rte" id="ProductDescription">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_details and product.metafields.custom.dimensions != blank -%}
+        <div class="product-details__meta">
+          <h3 class="product-details__meta-title">Dimensions</h3>
+          <p class="product-details__meta-value">{{ product.metafields.custom.dimensions }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_period and product.metafields.custom.period != blank -%}
+        <div class="product-details__meta">
+          <h3 class="product-details__meta-title">Époque</h3>
+          <p class="product-details__meta-value">{{ product.metafields.custom.period }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_origin and product.metafields.custom.origin != blank -%}
+        <div class="product-details__meta">
+          <h3 class="product-details__meta-title">Provenance</h3>
+          <p class="product-details__meta-value">{{ product.metafields.custom.origin }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_condition and product.metafields.custom.condition != blank -%}
+        <div class="product-details__meta">
+          <h3 class="product-details__meta-title">État</h3>
+          <p class="product-details__meta-value">{{ product.metafields.custom.condition }}</p>
+        </div>
+      {%- endif -%}
+
+      <div class="product-details__shipping">
+        {%- if section.settings.shipping_text != blank -%}
+          <p>{{ section.settings.shipping_text }}</p>
+        {%- else -%}
+          <p>Livraison soignée — emballage sur mesure. Nous contacter pour les livraisons hors France.</p>
+        {%- endif -%}
+      </div>
+
+    </div>
+
+  </div>
+
+  {%- if section.settings.show_related_products -%}
+    {%- assign related_products = product.collections.first.products | where: 'id', product.id | map: 'id' -%}
+    {%- assign related_count = 0 -%}
+
+    <div class="related-products">
+      <h2 class="related-products__title">Pièces similaires</h2>
+      <div class="product-grid product-grid--4-col" data-product-grid>
+        {%- for related_product in product.collections.first.products -%}
+          {%- unless related_product.id == product.id -%}
+            {%- if related_count < 4 -%}
+              {%- render 'product-card', product: related_product, lazy: true -%}
+              {%- assign related_count = related_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+</div>
+
+{% schema %}
+{
+  "name": "Page produit",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Métadonnées produit"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_details",
+      "label": "Afficher les dimensions",
+      "default": true,
+      "info": "Nécessite le métachamp custom.dimensions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_period",
+      "label": "Afficher l'époque",
+      "default": true,
+      "info": "Nécessite le métachamp custom.period"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_origin",
+      "label": "Afficher la provenance",
+      "default": true,
+      "info": "Nécessite le métachamp custom.origin"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_condition",
+      "label": "Afficher l'état",
+      "default": true,
+      "info": "Nécessite le métachamp custom.condition"
+    },
+    {
+      "type": "header",
+      "content": "Livraison"
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_text",
+      "label": "Texte livraison"
+    },
+    {
+      "type": "header",
+      "content": "Produits similaires"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_products",
+      "label": "Afficher les pièces similaires",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
