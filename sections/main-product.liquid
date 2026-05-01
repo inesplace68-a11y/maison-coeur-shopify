@@ -11,7 +11,7 @@
 
   <div class="product-layout container">
 
-    <!-- Colonne gauche : galerie -->
+    <!-- Colonne gauche : galerie plein cadre -->
     <div class="product-gallery" id="ProductGallery">
 
       <div class="product-gallery__main" data-gallery-main>
@@ -22,11 +22,11 @@
               data-slide-index="{{ forloop.index0 }}"
             >
               <img
-                src="{{ image | img_url: '900x' }}"
+                src="{{ image | img_url: '1000x' }}"
                 srcset="
                   {{ image | img_url: '600x' }} 600w,
-                  {{ image | img_url: '900x' }} 900w,
-                  {{ image | img_url: '1200x' }} 1200w
+                  {{ image | img_url: '1000x' }} 1000w,
+                  {{ image | img_url: '1400x' }} 1400w
                 "
                 sizes="(max-width: 768px) 100vw, 58vw"
                 alt="{{ image.alt | escape | default: product.title | escape }}"
@@ -39,8 +39,10 @@
           {%- endfor -%}
         {%- else -%}
           <div class="product-gallery__placeholder">
-            <svg viewBox="0 0 500 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="500" height="600" fill="#E0DBD5"/>
+            <svg viewBox="0 0 600 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="750" fill="#E6E1DB"/>
+              <rect x="260" y="335" width="80" height="80" rx="2" fill="#C4B8A4" opacity="0.5"/>
+              <path d="M280 375 L300 355 L320 375 L310 365 L320 380 H280 L290 365 Z" fill="#C4B8A4" opacity="0.4"/>
             </svg>
           </div>
         {%- endif -%}
@@ -56,43 +58,35 @@
               {% if forloop.first %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}
             >
               <img
-                src="{{ image | img_url: '150x' }}"
+                src="{{ image | img_url: '160x' }}"
                 alt="{{ image.alt | escape | default: product.title | escape }}"
                 loading="lazy"
-                width="150"
-                height="150"
+                width="160"
+                height="160"
               >
             </button>
           {%- endfor -%}
         </div>
       {%- endif -%}
 
-    </div>
+    </div><!-- /gallery -->
 
     <!-- Colonne droite : informations produit -->
     <div class="product-details" id="ProductDetails">
 
       <!-- Tags VINTAGE + PIÈCE UNIQUE -->
       <div class="product-tags">
-        {%- if product.tags contains 'vintage' or product.type == 'Vintage' or product.type == 'vintage' -%}
-          <span class="product-tag">Vintage</span>
-        {%- else -%}
-          <span class="product-tag">Vintage</span>
-        {%- endif -%}
-        {%- if product.tags contains 'piece-unique' or product.variants.size == 1 -%}
-          <span class="product-tag product-tag--outline">Pi&egrave;ce unique</span>
-        {%- else -%}
-          <span class="product-tag product-tag--outline">Pi&egrave;ce unique</span>
-        {%- endif -%}
+        <span class="product-tag">Vintage</span>
+        <span class="product-tag product-tag--outline">Pi&egrave;ce unique</span>
       </div>
 
       <h1 class="product-details__title">{{ product.title }}</h1>
 
       <div class="product-details__price" id="ProductPrice" data-product-price>
         {%- if current_variant.compare_at_price > current_variant.price -%}
-          <s class="product-details__compare-price">{{ current_variant.compare_at_price | money }}</s>
+          <s class="product-details__compare-price">{{ current_variant.compare_at_price | money_with_currency }}</s>
         {%- endif -%}
-        <span class="product-details__price-value">{{ current_variant.price | money }}</span>
+        <span class="product-details__price-value">{{ current_variant.price | money_with_currency }}</span>
       </div>
 
       <!-- Message stock unique -->
@@ -228,8 +222,8 @@
           </div>
         </div>
 
-        <!-- 3. Livraison -->
-        <div class="product-accordion" data-accordion>
+        <!-- 3. Livraison + sélecteur pays/devise -->
+        <div class="product-accordion" data-accordion id="accordion-livraison">
           <button class="product-accordion__trigger" aria-expanded="false" data-accordion-trigger>
             <span>Livraison</span>
             <svg class="product-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
@@ -239,7 +233,50 @@
           </button>
           <div class="product-accordion__body" role="region" aria-hidden="true">
             <div class="product-accordion__content">
-              <p>Livraison soign&eacute;e sur rendez-vous, France m&eacute;tropolitaine. Exp&eacute;dition internationale sur devis. Retrait &agrave; Paris sur rendez-vous.</p>
+
+              <p class="product-shipping__intro">
+                Livraison soign&eacute;e sur rendez-vous, France m&eacute;tropolitaine. Retrait &agrave; Paris sur rendez-vous.
+              </p>
+
+              <p class="product-shipping__select-label">
+                Pour conna&icirc;tre les frais selon votre destination, s&eacute;lectionnez votre pays ci-dessous.
+              </p>
+
+              <!-- Sélecteur pays/devise -->
+              <div class="product-shipping-selector" data-shipping-selector>
+
+                {% form 'localization', id: 'ProductShippingCountryForm' %}
+                  <div class="product-shipping__field">
+                    <select
+                      name="country_code"
+                      class="product-shipping__country-select"
+                      aria-label="S&eacute;lectionner votre pays de livraison"
+                      data-shipping-country-select
+                    >
+                      {%- for country in localization.available_countries -%}
+                        <option
+                          value="{{ country.iso_code }}"
+                          data-currency-code="{{ country.currency.iso_code }}"
+                          data-currency-symbol="{{ country.currency.symbol }}"
+                          {%- if country.iso_code == localization.country.iso_code %} selected{%- endif -%}
+                        >
+                          {{ country.name }}&ensp;&mdash;&ensp;{{ country.currency.iso_code }}
+                        </option>
+                      {%- endfor -%}
+                    </select>
+                    <svg class="product-shipping__select-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1"/>
+                    </svg>
+                  </div>
+                {% endform %}
+
+                <!-- Zone livraison affichée dynamiquement -->
+                <div class="product-shipping__zone" data-shipping-zone aria-live="polite">
+                  <!-- Rempli par JS au chargement et à chaque changement de pays -->
+                </div>
+
+              </div><!-- /product-shipping-selector -->
+
             </div>
           </div>
         </div>
@@ -256,10 +293,9 @@
           <div class="product-accordion__body" role="region" aria-hidden="true">
             <div class="product-accordion__content">
               <p>
-                Contactez-nous par email&nbsp;:<br>
+                Contactez-nous directement&nbsp;:<br>
                 <a href="mailto:hello@maisoncoeur.fr" class="product-accordion__link">hello@maisoncoeur.fr</a>
               </p>
-              <!-- Placeholder chat Tidio -->
               <div id="tidio-chat-placeholder" style="margin-top:12px;"></div>
             </div>
           </div>

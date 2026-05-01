@@ -1,13 +1,13 @@
 <section class="hero" aria-label="Bannière principale">
 
-  {%- if section.settings.image != blank -%}
-    <div class="hero__media">
+  <div class="hero__media">
+    {%- if section.settings.image != blank -%}
       <img
-        src="{{ section.settings.image | img_url: '1600x' }}"
+        src="{{ section.settings.image | img_url: '1800x' }}"
         srcset="
           {{ section.settings.image | img_url: '800x' }} 800w,
           {{ section.settings.image | img_url: '1200x' }} 1200w,
-          {{ section.settings.image | img_url: '1600x' }} 1600w
+          {{ section.settings.image | img_url: '1800x' }} 1800w
         "
         sizes="100vw"
         alt="{{ section.settings.image.alt | escape | default: shop.name | escape }}"
@@ -15,20 +15,21 @@
         loading="eager"
         fetchpriority="high"
       >
-      <div class="hero__overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
-    </div>
-  {%- endif -%}
-
-  <div class="hero__content">
-    {%- if section.settings.tagline != blank -%}
-      <p class="hero__tagline">{{ section.settings.tagline }}</p>
+    {%- else -%}
+      <div class="hero__placeholder" aria-hidden="true"></div>
     {%- endif -%}
-    {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+    {%- if section.settings.overlay_opacity > 0 -%}
+      <div class="hero__overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+    <div class="hero__content">
       <a href="{{ section.settings.cta_url }}" class="hero__cta btn">
         {{ section.settings.cta_label }}
       </a>
-    {%- endif -%}
-  </div>
+    </div>
+  {%- endif -%}
 
 </section>
 
@@ -39,23 +40,17 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image de fond (optionnelle)"
+      "label": "Image de fond (plein écran)"
     },
     {
       "type": "range",
       "id": "overlay_opacity",
-      "label": "Opacité du voile (si image)",
+      "label": "Voile sombre sur l'image",
       "min": 0,
-      "max": 85,
+      "max": 70,
       "step": 5,
       "default": 0,
       "unit": "%"
-    },
-    {
-      "type": "text",
-      "id": "tagline",
-      "label": "Tagline",
-      "default": "Ici, les coups de cœur durent pour toujours."
     },
     {
       "type": "text",

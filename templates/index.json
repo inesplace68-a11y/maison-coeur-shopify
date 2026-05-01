@@ -3,7 +3,6 @@
     "hero": {
       "type": "hero-banner",
       "settings": {
-        "tagline": "Ici, les coups de cœur durent pour toujours.",
         "overlay_opacity": 0
       }
     },

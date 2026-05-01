@@ -563,6 +563,105 @@ class CartPage {
   }
 }
 
+/* --- Product Shipping Country Selector ---------------------- */
+
+class ProductShippingSelector {
+  constructor() {
+    this.select = document.querySelector('[data-shipping-country-select]');
+    this.zoneEl = document.querySelector('[data-shipping-zone]');
+    this.priceEl = document.querySelector('[data-product-price]');
+    if (!this.select) return;
+
+    // Restore accordion state after localization reload
+    if (sessionStorage.getItem('shippingAccordionOpen') === '1') {
+      sessionStorage.removeItem('shippingAccordionOpen');
+      const acc = document.getElementById('accordion-livraison');
+      if (acc) {
+        const trigger = acc.querySelector('[data-accordion-trigger]');
+        const body = acc.querySelector('.product-accordion__body');
+        if (trigger && body) {
+          acc.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          body.setAttribute('aria-hidden', 'false');
+          setTimeout(() => acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+        }
+      }
+    }
+
+    // Init shipping info for current country
+    this.updateZone(this.select.value);
+
+    // On country change
+    this.select.addEventListener('change', async (e) => {
+      const countryCode = e.target.value;
+
+      // 1. Update shipping zone info immediately (client-side, no reload)
+      this.updateZone(countryCode);
+
+      // 2. Update price via localization form (page reload with new currency)
+      const selectedOption = this.select.options[this.select.selectedIndex];
+      const selectedCurrency = selectedOption.dataset.currencyCode;
+
+      // Get current currency from Shopify global
+      const currentCurrency = (window.Shopify && window.Shopify.currency && window.Shopify.currency.active)
+        ? window.Shopify.currency.active
+        : null;
+
+      if (currentCurrency && selectedCurrency !== currentCurrency) {
+        // Currency differs — reload with new locale
+        sessionStorage.setItem('shippingAccordionOpen', '1');
+        if (this.priceEl) this.priceEl.classList.add('is-updating');
+        const form = document.getElementById('ProductShippingCountryForm');
+        if (form) { form.submit(); return; }
+      }
+    });
+  }
+
+  updateZone(countryCode) {
+    if (!this.zoneEl) return;
+    const info = this.getZoneInfo(countryCode);
+    this.zoneEl.innerHTML = `
+      <div class="product-shipping__zone-badge product-shipping__zone-badge--${info.badgeClass}">${info.badge}</div>
+      <p>${info.text}</p>
+    `;
+  }
+
+  getZoneInfo(code) {
+    const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];
+
+    if (code === 'FR') {
+      return {
+        badge: 'France',
+        badgeClass: 'france',
+        text: 'Livraison soign&eacute;e sur rendez-vous. France m&eacute;tropolitaine uniquement. Retrait &agrave; Paris possible.'
+      };
+    }
+    if (code === 'BE') {
+      return { badge: 'Europe', badgeClass: 'europe', text: 'Exp&eacute;dition Belgique · &Agrave; partir de 35&nbsp;&euro; selon le poids et les dimensions. Contact : <a href="mailto:hello@maisoncoeur.fr">hello@maisoncoeur.fr</a>' };
+    }
+    if (code === 'CH') {
+      return { badge: 'Europe', badgeClass: 'europe', text: 'Exp&eacute;dition Suisse · &Agrave; partir de 40&nbsp;CHF selon le poids et les dimensions. Contact : <a href="mailto:hello@maisoncoeur.fr">hello@maisoncoeur.fr</a>' };
+    }
+    if (code === 'GB') {
+      return { badge: 'Europe', badgeClass: 'europe', text: 'Exp&eacute;dition Royaume-Uni · &Agrave; partir de 45&nbsp;&pound; selon le poids et les dimensions. Contact : <a href="mailto:hello@maisoncoeur.fr">hello@maisoncoeur.fr</a>' };
+    }
+    if (EU.includes(code)) {
+      return { badge: 'Europe', badgeClass: 'europe', text: 'Exp&eacute;dition Europe disponible · &Agrave; partir de 35&nbsp;&euro; selon le poids et les dimensions. Contact : <a href="mailto:hello@maisoncoeur.fr">hello@maisoncoeur.fr</a>' };
+    }
+    if (['US', 'CA'].includes(code)) {
+      return { badge: 'Am&eacute;riques', badgeClass: 'world', text: 'Exp&eacute;dition &Eacute;tats-Unis / Canada disponible. Contactez-nous pour un devis : <a href="mailto:hello@maisoncoeur.fr">hello@maisoncoeur.fr</a>' };
+    }
+    if (['JP', 'KR', 'CN', 'AU', 'NZ', 'SG', 'HK'].includes(code)) {
+      return { badge: 'Asie-Pacifique', badgeClass: 'world', text: 'Exp&eacute;dition Asie/Pacifique disponible. Contactez-nous pour un devis : <a href="mailto:hello@maisoncoeur.fr">hello@maisoncoeur.fr</a>' };
+    }
+    return {
+      badge: 'International',
+      badgeClass: 'world',
+      text: 'Exp&eacute;dition internationale disponible. Contactez-nous pour un devis personnalis&eacute; : <a href="mailto:hello@maisoncoeur.fr">hello@maisoncoeur.fr</a>'
+    };
+  }
+}
+
 /* --- Init --------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -573,6 +672,7 @@ document.addEventListener('DOMContentLoaded', () => {
   new CollectionSort();
   new ProductGallery();
   new ProductAccordions();
+  new ProductShippingSelector();
   new VariantPicker();
   new CartManager();
   new MobileMenu();
