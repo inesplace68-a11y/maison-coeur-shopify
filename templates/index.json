@@ -3,28 +3,19 @@
     "hero": {
       "type": "hero-banner",
       "settings": {
-        "show_hero": true,
-        "eyebrow": "",
-        "heading": "MAISON COEUR",
-        "subheading": "Paris — Est. 2019",
+        "tagline": "Ici, les coups de cœur durent pour toujours.",
         "overlay_opacity": 0
-      }
-    },
-    "tagline": {
-      "type": "tagline",
-      "settings": {
-        "text": "Ici, les coups de cœur durent pour toujours."
       }
     },
     "featured_all": {
       "type": "featured-collection",
       "settings": {
         "heading": "Nouvelles arrivées",
-        "products_to_show": 8,
-        "columns": "4",
+        "products_to_show": 6,
+        "columns": "3",
         "show_view_all": true
       }
     }
   },
-  "order": ["hero", "tagline", "featured_all"]
+  "order": ["hero", "featured_all"]
 }

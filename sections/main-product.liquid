@@ -1,34 +1,17 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign product_images = product.images
+  assign is_single_unit = false
+  if current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity <= 1 and current_variant.inventory_policy == 'deny'
+    assign is_single_unit = true
+  endif
 -%}
 
-<div class="product-page container" data-section-id="{{ section.id }}" data-section-type="product" data-product-id="{{ product.id }}">
+<div class="product-page" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
 
-  <nav class="breadcrumb" aria-label="Fil d'Ariane">
-    <ol class="breadcrumb__list" role="list">
-      <li class="breadcrumb__item">
-        <a href="{{ routes.root_url }}" class="breadcrumb__link">Accueil</a>
-      </li>
-      {%- if collection -%}
-        <li class="breadcrumb__item" aria-hidden="true">
-          <span class="breadcrumb__sep">/</span>
-        </li>
-        <li class="breadcrumb__item">
-          <a href="{{ collection.url }}" class="breadcrumb__link">{{ collection.title }}</a>
-        </li>
-      {%- endif -%}
-      <li class="breadcrumb__item" aria-hidden="true">
-        <span class="breadcrumb__sep">/</span>
-      </li>
-      <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
-        {{ product.title }}
-      </li>
-    </ol>
-  </nav>
+  <div class="product-layout container">
 
-  <div class="product-layout">
-
+    <!-- Colonne gauche : galerie -->
     <div class="product-gallery" id="ProductGallery">
 
       <div class="product-gallery__main" data-gallery-main>
@@ -45,7 +28,7 @@
                   {{ image | img_url: '900x' }} 900w,
                   {{ image | img_url: '1200x' }} 1200w
                 "
-                sizes="(max-width: 768px) 100vw, 55vw"
+                sizes="(max-width: 768px) 100vw, 58vw"
                 alt="{{ image.alt | escape | default: product.title | escape }}"
                 class="product-gallery__image"
                 {% if forloop.first %}loading="eager"{% else %}loading="lazy"{% endif %}
@@ -56,8 +39,8 @@
           {%- endfor -%}
         {%- else -%}
           <div class="product-gallery__placeholder">
-            <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="500" fill="#C4B8A4" opacity="0.3"/>
+            <svg viewBox="0 0 500 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="600" fill="#E0DBD5"/>
             </svg>
           </div>
         {%- endif -%}
@@ -77,7 +60,7 @@
                 alt="{{ image.alt | escape | default: product.title | escape }}"
                 loading="lazy"
                 width="150"
-                height="188"
+                height="150"
               >
             </button>
           {%- endfor -%}
@@ -86,11 +69,22 @@
 
     </div>
 
+    <!-- Colonne droite : informations produit -->
     <div class="product-details" id="ProductDetails">
 
-      {%- if product.vendor != blank -%}
-        <p class="product-details__vendor">{{ product.vendor }}</p>
-      {%- endif -%}
+      <!-- Tags VINTAGE + PIÈCE UNIQUE -->
+      <div class="product-tags">
+        {%- if product.tags contains 'vintage' or product.type == 'Vintage' or product.type == 'vintage' -%}
+          <span class="product-tag">Vintage</span>
+        {%- else -%}
+          <span class="product-tag">Vintage</span>
+        {%- endif -%}
+        {%- if product.tags contains 'piece-unique' or product.variants.size == 1 -%}
+          <span class="product-tag product-tag--outline">Pi&egrave;ce unique</span>
+        {%- else -%}
+          <span class="product-tag product-tag--outline">Pi&egrave;ce unique</span>
+        {%- endif -%}
+      </div>
 
       <h1 class="product-details__title">{{ product.title }}</h1>
 
@@ -101,6 +95,12 @@
         <span class="product-details__price-value">{{ current_variant.price | money }}</span>
       </div>
 
+      <!-- Message stock unique -->
+      {%- if is_single_unit -%}
+        <p class="product-details__stock-msg">Il reste un seul produit disponible.</p>
+      {%- endif -%}
+
+      <!-- Options variantes -->
       {%- unless product.has_only_default_variant -%}
         {%- form 'product', product, id: 'ProductForm', data-product-form: '' -%}
           {%- for option in product.options_with_values -%}
@@ -136,22 +136,11 @@
               </div>
             </div>
           {%- endfor -%}
-
           <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
         {%- endform -%}
       {%- endunless -%}
 
-      <div class="product-details__availability" id="ProductAvailability">
-        {%- if current_variant.available -%}
-          <span class="product-details__available">
-            <span class="product-details__available-dot"></span>
-            Disponible immédiatement
-          </span>
-        {%- else -%}
-          <span class="product-details__unavailable">Pièce vendue</span>
-        {%- endif -%}
-      </div>
-
+      <!-- Bouton Ajouter au panier -->
       {%- form 'product', product, id: 'AddToCartForm', data-add-to-cart-form: '' -%}
         <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-add>
         <button
@@ -163,63 +152,129 @@
           {%- if current_variant.available -%}
             Ajouter au panier
           {%- else -%}
-            Pièce vendue
+            Pi&egrave;ce vendue
           {%- endif -%}
         </button>
       {%- endform -%}
 
+      <!-- Bouton Acheter maintenant -->
+      {%- if current_variant.available -%}
+        {%- form 'product', product, id: 'BuyNowForm' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-buy>
+          <button type="submit" name="checkout" class="btn btn--full product-details__buy-now">
+            Acheter maintenant
+          </button>
+        {%- endform -%}
+      {%- endif -%}
+
+      <!-- Description courte -->
       {%- if product.description != blank -%}
         <div class="product-details__description rte" id="ProductDescription">
           {{ product.description }}
         </div>
       {%- endif -%}
 
-      {%- if section.settings.show_details and product.metafields.custom.dimensions != blank -%}
-        <div class="product-details__meta">
-          <h3 class="product-details__meta-title">Dimensions</h3>
-          <p class="product-details__meta-value">{{ product.metafields.custom.dimensions }}</p>
+      <!-- 4 accordéons dépliables -->
+      <div class="product-accordions" data-product-accordions>
+
+        <!-- 1. Authenticité & Provenance -->
+        <div class="product-accordion" data-accordion>
+          <button class="product-accordion__trigger" aria-expanded="false" data-accordion-trigger>
+            <span>Authenticit&eacute; &amp; Provenance</span>
+            <svg class="product-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" class="accordion-icon-v"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="product-accordion__body" role="region" aria-hidden="true">
+            <div class="product-accordion__content">
+              <p>Chaque pi&egrave;ce est sourc&eacute;e et s&eacute;lectionn&eacute;e personnellement. La patine et les marques du temps font partie de l&rsquo;histoire de l&rsquo;objet.</p>
+            </div>
+          </div>
         </div>
-      {%- endif -%}
 
-      {%- if section.settings.show_period and product.metafields.custom.period != blank -%}
-        <div class="product-details__meta">
-          <h3 class="product-details__meta-title">Époque</h3>
-          <p class="product-details__meta-value">{{ product.metafields.custom.period }}</p>
+        <!-- 2. Détails -->
+        <div class="product-accordion" data-accordion>
+          <button class="product-accordion__trigger" aria-expanded="false" data-accordion-trigger>
+            <span>D&eacute;tails</span>
+            <svg class="product-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" class="accordion-icon-v"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="product-accordion__body" role="region" aria-hidden="true">
+            <div class="product-accordion__content">
+              <dl class="product-accordion__dl">
+                {%- if product.metafields.custom.period != blank -%}
+                  <dt>&Eacute;poque</dt><dd>{{ product.metafields.custom.period }}</dd>
+                {%- endif -%}
+                {%- if product.metafields.custom.material != blank -%}
+                  <dt>Mati&egrave;re</dt><dd>{{ product.metafields.custom.material }}</dd>
+                {%- endif -%}
+                {%- if product.metafields.custom.condition != blank -%}
+                  <dt>&Eacute;tat</dt><dd>{{ product.metafields.custom.condition }}</dd>
+                {%- endif -%}
+                {%- if product.metafields.custom.dimensions != blank -%}
+                  <dt>Dimensions</dt><dd>{{ product.metafields.custom.dimensions }}</dd>
+                {%- endif -%}
+                {%- if product.metafields.custom.weight != blank -%}
+                  <dt>Poids</dt><dd>{{ product.metafields.custom.weight }}</dd>
+                {%- endif -%}
+                {%- if product.metafields.custom.period == blank and product.metafields.custom.material == blank -%}
+                  <dt>R&eacute;f&eacute;rence</dt><dd>{{ product.id }}</dd>
+                {%- endif -%}
+              </dl>
+            </div>
+          </div>
         </div>
-      {%- endif -%}
 
-      {%- if section.settings.show_origin and product.metafields.custom.origin != blank -%}
-        <div class="product-details__meta">
-          <h3 class="product-details__meta-title">Provenance</h3>
-          <p class="product-details__meta-value">{{ product.metafields.custom.origin }}</p>
+        <!-- 3. Livraison -->
+        <div class="product-accordion" data-accordion>
+          <button class="product-accordion__trigger" aria-expanded="false" data-accordion-trigger>
+            <span>Livraison</span>
+            <svg class="product-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" class="accordion-icon-v"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="product-accordion__body" role="region" aria-hidden="true">
+            <div class="product-accordion__content">
+              <p>Livraison soign&eacute;e sur rendez-vous, France m&eacute;tropolitaine. Exp&eacute;dition internationale sur devis. Retrait &agrave; Paris sur rendez-vous.</p>
+            </div>
+          </div>
         </div>
-      {%- endif -%}
 
-      {%- if section.settings.show_condition and product.metafields.custom.condition != blank -%}
-        <div class="product-details__meta">
-          <h3 class="product-details__meta-title">État</h3>
-          <p class="product-details__meta-value">{{ product.metafields.custom.condition }}</p>
+        <!-- 4. Une question ? -->
+        <div class="product-accordion" data-accordion>
+          <button class="product-accordion__trigger" aria-expanded="false" data-accordion-trigger>
+            <span>Une question&nbsp;?</span>
+            <svg class="product-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" class="accordion-icon-v"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="product-accordion__body" role="region" aria-hidden="true">
+            <div class="product-accordion__content">
+              <p>
+                Contactez-nous par email&nbsp;:<br>
+                <a href="mailto:hello@maisoncoeur.fr" class="product-accordion__link">hello@maisoncoeur.fr</a>
+              </p>
+              <!-- Placeholder chat Tidio -->
+              <div id="tidio-chat-placeholder" style="margin-top:12px;"></div>
+            </div>
+          </div>
         </div>
-      {%- endif -%}
 
-      <div class="product-details__shipping">
-        {%- if section.settings.shipping_text != blank -%}
-          <p>{{ section.settings.shipping_text }}</p>
-        {%- else -%}
-          <p>Livraison soignée — emballage sur mesure. Nous contacter pour les livraisons hors France.</p>
-        {%- endif -%}
-      </div>
+      </div><!-- /product-accordions -->
 
-    </div>
+    </div><!-- /product-details -->
 
-  </div>
+  </div><!-- /product-layout -->
 
   {%- if section.settings.show_related_products -%}
-    {%- assign related_products = product.collections.first.products | where: 'id', product.id | map: 'id' -%}
     {%- assign related_count = 0 -%}
-
-    <div class="related-products">
-      <h2 class="related-products__title">Pièces similaires</h2>
+    <div class="related-products container">
+      <h2 class="related-products__title">Pi&egrave;ces similaires</h2>
       <div class="product-grid product-grid--4-col" data-product-grid>
         {%- for related_product in product.collections.first.products -%}
           {%- unless related_product.id == product.id -%}
@@ -239,51 +294,6 @@
 {
   "name": "Page produit",
   "settings": [
-    {
-      "type": "header",
-      "content": "Métadonnées produit"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_details",
-      "label": "Afficher les dimensions",
-      "default": true,
-      "info": "Nécessite le métachamp custom.dimensions"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_period",
-      "label": "Afficher l'époque",
-      "default": true,
-      "info": "Nécessite le métachamp custom.period"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_origin",
-      "label": "Afficher la provenance",
-      "default": true,
-      "info": "Nécessite le métachamp custom.origin"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_condition",
-      "label": "Afficher l'état",
-      "default": true,
-      "info": "Nécessite le métachamp custom.condition"
-    },
-    {
-      "type": "header",
-      "content": "Livraison"
-    },
-    {
-      "type": "textarea",
-      "id": "shipping_text",
-      "label": "Texte livraison"
-    },
-    {
-      "type": "header",
-      "content": "Produits similaires"
-    },
     {
       "type": "checkbox",
       "id": "show_related_products",

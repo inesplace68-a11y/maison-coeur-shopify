@@ -1,69 +1,295 @@
 <header class="site-header" role="banner" data-header>
 
-  <div class="site-header__top">
-    <button class="site-header__mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="MobileMenu">
-      <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1">
-        <line x1="0" y1="1" x2="20" y2="1"/>
-        <line x1="0" y1="6" x2="20" y2="6"/>
-        <line x1="0" y1="11" x2="20" y2="11"/>
-      </svg>
-    </button>
+  <!-- Ligne 1 : sélecteur pays/devise -->
+  <div class="site-header__utility">
+    <div class="site-header__utility-inner">
+      {% form 'localization', id: 'LocalizationFormHeader' %}
+        <div class="site-header__localization" data-localization>
+          <button
+            type="button"
+            class="site-header__locale-btn"
+            aria-expanded="false"
+            aria-haspopup="listbox"
+            data-locale-btn
+          >
+            <span class="site-header__locale-flag" aria-hidden="true">&#127757;</span>
+            <span class="site-header__locale-info">
+              {{- localization.country.currency.iso_code -}}&ensp;—&ensp;{{- localization.country.name -}}
+            </span>
+            <svg width="8" height="5" viewBox="0 0 8 5" fill="none" aria-hidden="true">
+              <path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1" fill="none"/>
+            </svg>
+          </button>
+          <div class="site-header__locale-dropdown" data-locale-dropdown role="listbox" aria-hidden="true">
+            {% for country in localization.available_countries %}
+              <button
+                type="submit"
+                name="country_code"
+                value="{{ country.iso_code }}"
+                class="site-header__locale-option{% if country.iso_code == localization.country.iso_code %} is-active{% endif %}"
+                role="option"
+              >
+                {{- country.currency.iso_code -}}&ensp;—&ensp;{{- country.name -}}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      {% endform %}
+    </div>
+  </div>
 
-    <div class="site-header__logo">
+  <!-- Ligne 2 : logo centré + icônes -->
+  <div class="site-header__main">
+    <div class="site-header__main-inner">
+
+      <button
+        class="site-header__mobile-menu"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="MobileMenu"
+      >
+        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <line x1="0" y1="1" x2="20" y2="1"/>
+          <line x1="0" y1="6" x2="20" y2="6"/>
+          <line x1="0" y1="11" x2="20" y2="11"/>
+        </svg>
+      </button>
+
       <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name }}">
         {%- if section.settings.logo != blank -%}
           <img
             src="{{ section.settings.logo | img_url: '400x' }}"
             alt="{{ shop.name }}"
             class="site-header__logo-image"
-            width="{{ section.settings.logo.width }}"
-            height="{{ section.settings.logo.height }}"
             loading="eager"
           >
         {%- else -%}
           <div class="site-header__logo-text">
             <span class="site-header__shop-name">MAISON COEUR</span>
-            <span class="site-header__shop-sub">Paris&ensp;&mdash;&ensp;Est. 2019</span>
+            <span class="site-header__shop-sub">Paris&ensp;&mdash;&ensp;Est.&nbsp;2019</span>
           </div>
         {%- endif -%}
       </a>
-    </div>
 
-    <div class="site-header__actions">
-      <button class="site-header__action site-header__cart-btn" aria-label="Ouvrir le panier" data-cart-toggle>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <path d="M16 10a4 4 0 01-8 0"/>
-        </svg>
-        <span class="site-header__cart-count" data-cart-count aria-label="{{ cart.item_count }} articles">
-          {{- cart.item_count -}}
-        </span>
-      </button>
+      <div class="site-header__actions">
+        <button class="site-header__action" aria-label="Rechercher" data-search-toggle>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="site-header__action site-header__cart-btn" aria-label="Ouvrir le panier" data-cart-toggle>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="site-header__cart-count" data-cart-count aria-label="{{ cart.item_count }} articles">
+            {{- cart.item_count -}}
+          </span>
+        </button>
+      </div>
+
     </div>
   </div>
 
-  <nav class="category-nav" id="CategoryNav" role="navigation" aria-label="Navigation par catégories">
+  <!-- Ligne 3 : navigation principale avec mega-menu -->
+  <nav class="category-nav" id="CategoryNav" role="navigation" aria-label="Navigation principale">
     <div class="category-nav__inner">
       <ul class="category-nav__list" role="list">
-        {%- for link in linklists[section.settings.category_menu].links -%}
-          <li class="category-nav__item" role="none">
-            <a
-              href="{{ link.url }}"
-              class="category-nav__link{% if link.active %} is-active{% endif %}"
-              role="menuitem"
-              {%- if link.active %} aria-current="page"{% endif -%}
-            >
-              {{- link.title -}}
-            </a>
-          </li>
-        {%- endfor -%}
+
+        <li class="category-nav__item category-nav__item--has-dropdown" data-nav-item>
+          <a href="/collections/nouveautes" class="category-nav__link{% if request.path contains 'nouveautes' %} is-active{% endif %}" aria-haspopup="true" aria-expanded="false" data-nav-link>
+            Nouveautés
+          </a>
+          <div class="category-nav__dropdown" data-nav-dropdown aria-hidden="true">
+            <div class="category-nav__dropdown-inner">
+              <div class="category-nav__dropdown-grid">
+                {%- for product in collections['nouveautes'].products limit: 4 -%}
+                  <a href="{{ product.url }}" class="category-nav__dropdown-item">
+                    <div class="category-nav__dropdown-img-wrap">
+                      {%- if product.featured_image -%}
+                        <img src="{{ product.featured_image | img_url: '180x180', crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy" width="180" height="180">
+                      {%- endif -%}
+                    </div>
+                    <span>{{ product.title | truncate: 30 }}</span>
+                  </a>
+                {%- endfor -%}
+                <a href="/collections/nouveautes" class="category-nav__dropdown-item category-nav__dropdown-item--all">
+                  <div class="category-nav__dropdown-img-wrap category-nav__dropdown-img-wrap--all"><span>Tout voir</span></div>
+                  <span>Toutes les nouveautés</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="category-nav__item category-nav__item--has-dropdown" data-nav-item>
+          <a href="/collections/objets" class="category-nav__link{% if request.path contains 'objets' %} is-active{% endif %}" aria-haspopup="true" aria-expanded="false" data-nav-link>
+            Objets
+          </a>
+          <div class="category-nav__dropdown" data-nav-dropdown aria-hidden="true">
+            <div class="category-nav__dropdown-inner">
+              <div class="category-nav__dropdown-grid">
+                {%- for product in collections['objets'].products limit: 4 -%}
+                  <a href="{{ product.url }}" class="category-nav__dropdown-item">
+                    <div class="category-nav__dropdown-img-wrap">
+                      {%- if product.featured_image -%}
+                        <img src="{{ product.featured_image | img_url: '180x180', crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy" width="180" height="180">
+                      {%- endif -%}
+                    </div>
+                    <span>{{ product.title | truncate: 30 }}</span>
+                  </a>
+                {%- endfor -%}
+                <a href="/collections/objets" class="category-nav__dropdown-item category-nav__dropdown-item--all">
+                  <div class="category-nav__dropdown-img-wrap category-nav__dropdown-img-wrap--all"><span>Tout voir</span></div>
+                  <span>Tous les objets</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="category-nav__item category-nav__item--has-dropdown" data-nav-item>
+          <a href="/collections/miroirs" class="category-nav__link{% if request.path contains 'miroirs' %} is-active{% endif %}" aria-haspopup="true" aria-expanded="false" data-nav-link>
+            Miroirs
+          </a>
+          <div class="category-nav__dropdown" data-nav-dropdown aria-hidden="true">
+            <div class="category-nav__dropdown-inner">
+              <div class="category-nav__dropdown-grid">
+                {%- for product in collections['miroirs'].products limit: 4 -%}
+                  <a href="{{ product.url }}" class="category-nav__dropdown-item">
+                    <div class="category-nav__dropdown-img-wrap">
+                      {%- if product.featured_image -%}
+                        <img src="{{ product.featured_image | img_url: '180x180', crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy" width="180" height="180">
+                      {%- endif -%}
+                    </div>
+                    <span>{{ product.title | truncate: 30 }}</span>
+                  </a>
+                {%- endfor -%}
+                <a href="/collections/miroirs" class="category-nav__dropdown-item category-nav__dropdown-item--all">
+                  <div class="category-nav__dropdown-img-wrap category-nav__dropdown-img-wrap--all"><span>Tout voir</span></div>
+                  <span>Tous les miroirs</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="category-nav__item category-nav__item--has-dropdown" data-nav-item>
+          <a href="/collections/mobilier" class="category-nav__link{% if request.path contains 'mobilier' %} is-active{% endif %}" aria-haspopup="true" aria-expanded="false" data-nav-link>
+            Mobilier
+          </a>
+          <div class="category-nav__dropdown" data-nav-dropdown aria-hidden="true">
+            <div class="category-nav__dropdown-inner">
+              <div class="category-nav__dropdown-grid">
+                {%- for product in collections['mobilier'].products limit: 4 -%}
+                  <a href="{{ product.url }}" class="category-nav__dropdown-item">
+                    <div class="category-nav__dropdown-img-wrap">
+                      {%- if product.featured_image -%}
+                        <img src="{{ product.featured_image | img_url: '180x180', crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy" width="180" height="180">
+                      {%- endif -%}
+                    </div>
+                    <span>{{ product.title | truncate: 30 }}</span>
+                  </a>
+                {%- endfor -%}
+                <a href="/collections/mobilier" class="category-nav__dropdown-item category-nav__dropdown-item--all">
+                  <div class="category-nav__dropdown-img-wrap category-nav__dropdown-img-wrap--all"><span>Tout voir</span></div>
+                  <span>Tout le mobilier</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="category-nav__item category-nav__item--has-dropdown" data-nav-item>
+          <a href="/collections/luminaires" class="category-nav__link{% if request.path contains 'luminaires' %} is-active{% endif %}" aria-haspopup="true" aria-expanded="false" data-nav-link>
+            Luminaires
+          </a>
+          <div class="category-nav__dropdown" data-nav-dropdown aria-hidden="true">
+            <div class="category-nav__dropdown-inner">
+              <div class="category-nav__dropdown-grid">
+                {%- for product in collections['luminaires'].products limit: 4 -%}
+                  <a href="{{ product.url }}" class="category-nav__dropdown-item">
+                    <div class="category-nav__dropdown-img-wrap">
+                      {%- if product.featured_image -%}
+                        <img src="{{ product.featured_image | img_url: '180x180', crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy" width="180" height="180">
+                      {%- endif -%}
+                    </div>
+                    <span>{{ product.title | truncate: 30 }}</span>
+                  </a>
+                {%- endfor -%}
+                <a href="/collections/luminaires" class="category-nav__dropdown-item category-nav__dropdown-item--all">
+                  <div class="category-nav__dropdown-img-wrap category-nav__dropdown-img-wrap--all"><span>Tout voir</span></div>
+                  <span>Tous les luminaires</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="category-nav__item category-nav__item--has-dropdown" data-nav-item>
+          <a href="/collections/art" class="category-nav__link{% if request.path contains '/collections/art' %} is-active{% endif %}" aria-haspopup="true" aria-expanded="false" data-nav-link>
+            Art
+          </a>
+          <div class="category-nav__dropdown" data-nav-dropdown aria-hidden="true">
+            <div class="category-nav__dropdown-inner">
+              <div class="category-nav__dropdown-grid">
+                {%- for product in collections['art'].products limit: 4 -%}
+                  <a href="{{ product.url }}" class="category-nav__dropdown-item">
+                    <div class="category-nav__dropdown-img-wrap">
+                      {%- if product.featured_image -%}
+                        <img src="{{ product.featured_image | img_url: '180x180', crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy" width="180" height="180">
+                      {%- endif -%}
+                    </div>
+                    <span>{{ product.title | truncate: 30 }}</span>
+                  </a>
+                {%- endfor -%}
+                <a href="/collections/art" class="category-nav__dropdown-item category-nav__dropdown-item--all">
+                  <div class="category-nav__dropdown-img-wrap category-nav__dropdown-img-wrap--all"><span>Tout voir</span></div>
+                  <span>Tout l&rsquo;art</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
       </ul>
     </div>
   </nav>
 
 </header>
 
+<!-- Overlay recherche -->
+<div class="search-overlay" id="SearchOverlay" aria-hidden="true" role="dialog" aria-label="Recherche" data-search-overlay>
+  <div class="search-overlay__inner">
+    <button class="search-overlay__close" aria-label="Fermer la recherche" data-search-close>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <form action="{{ routes.search_url }}" method="get" class="search-overlay__form" role="search">
+      <input type="hidden" name="type" value="product">
+      <input
+        type="search"
+        name="q"
+        class="search-overlay__input"
+        placeholder="Rechercher une pièce…"
+        autocomplete="off"
+        aria-label="Rechercher"
+        data-search-input
+      >
+      <button type="submit" class="search-overlay__submit" aria-label="Lancer la recherche">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Menu mobile -->
 <div class="mobile-menu" id="MobileMenu" aria-hidden="true">
   <div class="mobile-menu__overlay" data-menu-overlay></div>
   <div class="mobile-menu__panel">
@@ -75,21 +301,18 @@
         </svg>
       </button>
     </div>
-    <nav class="mobile-menu__nav">
+    <nav class="mobile-menu__nav" aria-label="Navigation mobile">
       <ul class="mobile-menu__list" role="list">
-        {%- for link in linklists[section.settings.category_menu].links -%}
-          <li>
-            <a href="{{ link.url }}" class="mobile-menu__link{% if link.active %} is-active{% endif %}">
-              {{- link.title -}}
-            </a>
-          </li>
-        {%- endfor -%}
+        <li><a href="/collections/nouveautes" class="mobile-menu__link">Nouveautés</a></li>
+        <li><a href="/collections/objets" class="mobile-menu__link">Objets</a></li>
+        <li><a href="/collections/miroirs" class="mobile-menu__link">Miroirs</a></li>
+        <li><a href="/collections/mobilier" class="mobile-menu__link">Mobilier</a></li>
+        <li><a href="/collections/luminaires" class="mobile-menu__link">Luminaires</a></li>
+        <li><a href="/collections/art" class="mobile-menu__link">Art</a></li>
       </ul>
     </nav>
     <div class="mobile-menu__footer">
-      <a href="{{ routes.cart_url }}" class="mobile-menu__link">
-        Panier ({{ cart.item_count }})
-      </a>
+      <a href="{{ routes.cart_url }}" class="mobile-menu__link">Panier ({{ cart.item_count }})</a>
     </div>
   </div>
 </div>
@@ -102,13 +325,6 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Logo (laissez vide pour le nom textuel)"
-    },
-    {
-      "type": "link_list",
-      "id": "category_menu",
-      "label": "Menu catégories",
-      "default": "main-menu",
-      "info": "Mobilier, Objets, Bronzes, Marbres, Miroirs"
     }
   ]
 }

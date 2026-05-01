@@ -15,15 +15,21 @@
       {%- if section.settings.subtitle != blank -%}
         {{ section.settings.subtitle }}
       {%- else -%}
-        Nous sélectionnons pour vous des pièces uniques issues des plus belles maisons européennes. Un accompagnement personnalisé, du repérage à la livraison, pour que chaque objet trouve sa place juste.
+        Nous vous aidons &agrave; cr&eacute;er des espaces qui vous ressemblent.
       {%- endif -%}
     </p>
 
+    {%- if section.settings.body != blank -%}
+      <div class="conciergerie-page__body rte">
+        {{ section.settings.body }}
+      </div>
+    {%- endif -%}
+
     <a
       href="{{ section.settings.cta_url | default: '/pages/contact' }}"
-      class="btn conciergerie-page__cta"
+      class="btn btn--primary conciergerie-page__cta"
     >
-      {{ section.settings.cta_label | default: 'Réserver une consultation' }}
+      {{ section.settings.cta_label | default: 'R&eacute;server une consultation' }}
     </a>
 
   </div>
@@ -40,10 +46,15 @@
       "default": "Service de curation sur mesure"
     },
     {
-      "type": "textarea",
+      "type": "text",
       "id": "subtitle",
       "label": "Sous-titre",
-      "default": "Nous sélectionnons pour vous des pièces uniques issues des plus belles maisons européennes. Un accompagnement personnalisé, du repérage à la livraison, pour que chaque objet trouve sa place juste."
+      "default": "Nous vous aidons à créer des espaces qui vous ressemblent."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Corps de texte"
     },
     {
       "type": "text",

@@ -4,6 +4,136 @@
 
 'use strict';
 
+/* --- Locale / Pays Selector --------------------------------- */
+
+class LocaleSelector {
+  constructor() {
+    const wrap = document.querySelector('[data-localization]');
+    if (!wrap) return;
+
+    this.btn = wrap.querySelector('[data-locale-btn]');
+    this.dropdown = wrap.querySelector('[data-locale-dropdown]');
+    if (!this.btn || !this.dropdown) return;
+
+    this.btn.addEventListener('click', () => this.toggle());
+
+    document.addEventListener('click', e => {
+      if (!wrap.contains(e.target)) this.close();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') this.close();
+    });
+  }
+
+  toggle() {
+    const open = this.dropdown.classList.contains('is-open');
+    open ? this.close() : this.open();
+  }
+
+  open() {
+    this.dropdown.classList.add('is-open');
+    this.dropdown.setAttribute('aria-hidden', 'false');
+    this.btn.setAttribute('aria-expanded', 'true');
+  }
+
+  close() {
+    this.dropdown.classList.remove('is-open');
+    this.dropdown.setAttribute('aria-hidden', 'true');
+    this.btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+/* --- Mega-Menu (hover + focus) ------------------------------ */
+
+class MegaMenu {
+  constructor() {
+    this.items = document.querySelectorAll('[data-nav-item]');
+    if (!this.items.length) return;
+
+    this.items.forEach(item => {
+      const link = item.querySelector('[data-nav-link]');
+      const dropdown = item.querySelector('[data-nav-dropdown]');
+      if (!link || !dropdown) return;
+
+      let leaveTimer = null;
+
+      const show = () => {
+        clearTimeout(leaveTimer);
+        dropdown.setAttribute('aria-hidden', 'false');
+        link.setAttribute('aria-expanded', 'true');
+      };
+
+      const hide = () => {
+        leaveTimer = setTimeout(() => {
+          dropdown.setAttribute('aria-hidden', 'true');
+          link.setAttribute('aria-expanded', 'false');
+        }, 120);
+      };
+
+      item.addEventListener('mouseenter', show);
+      item.addEventListener('mouseleave', hide);
+      dropdown.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
+      dropdown.addEventListener('mouseleave', hide);
+
+      link.addEventListener('focus', show);
+      link.addEventListener('blur', () => {
+        leaveTimer = setTimeout(() => {
+          if (!item.contains(document.activeElement)) hide();
+        }, 50);
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        this.items.forEach(item => {
+          const link = item.querySelector('[data-nav-link]');
+          const dropdown = item.querySelector('[data-nav-dropdown]');
+          if (dropdown) dropdown.setAttribute('aria-hidden', 'true');
+          if (link) link.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  }
+}
+
+/* --- Search Overlay ----------------------------------------- */
+
+class SearchOverlay {
+  constructor() {
+    this.overlay = document.getElementById('SearchOverlay');
+    this.openBtns = document.querySelectorAll('[data-search-toggle]');
+    this.closeBtns = document.querySelectorAll('[data-search-close]');
+    this.input = this.overlay?.querySelector('[data-search-input]');
+
+    if (!this.overlay) return;
+
+    this.openBtns.forEach(btn => btn.addEventListener('click', () => this.open()));
+    this.closeBtns.forEach(btn => btn.addEventListener('click', () => this.close()));
+
+    this.overlay.addEventListener('click', e => {
+      if (e.target === this.overlay) this.close();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') this.close();
+    });
+  }
+
+  open() {
+    this.overlay.classList.add('is-open');
+    this.overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => this.input?.focus(), 60);
+  }
+
+  close() {
+    this.overlay.classList.remove('is-open');
+    this.overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+}
+
 /* --- Availability Toggle ------------------------------------ */
 
 class AvailabilityToggle {
@@ -22,23 +152,19 @@ class AvailabilityToggle {
     this.isActive = !this.isActive;
     this.btn.setAttribute('aria-checked', this.isActive);
 
-    let visible = 0;
-
     this.cards.forEach(card => {
       const available = card.dataset.productAvailable === 'true';
       if (this.isActive && !available) {
         card.setAttribute('data-hide-unavailable', '');
       } else {
         card.removeAttribute('data-hide-unavailable');
-        visible++;
       }
     });
 
     if (this.countEl) {
       if (this.isActive) {
-        const availableCount = Array.from(this.cards)
+        this.countEl.textContent = Array.from(this.cards)
           .filter(c => c.dataset.productAvailable === 'true').length;
-        this.countEl.textContent = availableCount;
       } else {
         this.countEl.textContent = this.cards.length;
       }
@@ -80,7 +206,6 @@ class ProductGallery {
       });
     });
 
-    // Touch/swipe on mobile
     let startX = 0;
     gallery.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
     gallery.addEventListener('touchend', e => {
@@ -105,6 +230,35 @@ class ProductGallery {
       this.thumbs[this.current].classList.add('is-active');
       this.thumbs[this.current].setAttribute('aria-pressed', 'true');
     }
+  }
+}
+
+/* --- Product Accordions ------------------------------------- */
+
+class ProductAccordions {
+  constructor() {
+    const container = document.querySelector('[data-product-accordions]');
+    if (!container) return;
+
+    container.querySelectorAll('[data-accordion]').forEach(accordion => {
+      const trigger = accordion.querySelector('[data-accordion-trigger]');
+      const body = accordion.querySelector('.product-accordion__body');
+      if (!trigger || !body) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = accordion.classList.contains('is-open');
+
+        if (isOpen) {
+          accordion.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          body.setAttribute('aria-hidden', 'true');
+        } else {
+          accordion.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          body.setAttribute('aria-hidden', 'false');
+        }
+      });
+    });
   }
 }
 
@@ -159,47 +313,32 @@ class VariantPicker {
 
     if (!variant) return;
 
-    // Update price
     const priceEl = document.querySelector('[data-product-price] .product-details__price-value');
-    if (priceEl) {
-      priceEl.textContent = this.formatMoney(variant.price);
-    }
+    if (priceEl) priceEl.textContent = this.formatMoney(variant.price);
 
-    // Update availability text
-    const availEl = document.getElementById('ProductAvailability');
-    if (availEl) {
-      if (variant.available) {
-        availEl.innerHTML = `
-          <span class="product-details__available">
-            <span class="product-details__available-dot"></span>
-            Disponible immédiatement
-          </span>`;
-      } else {
-        availEl.innerHTML = `<span class="product-details__unavailable">Pièce vendue</span>`;
-      }
-    }
-
-    // Update add to cart button
     const addBtn = document.querySelector('[data-add-to-cart]');
     if (addBtn) {
       addBtn.disabled = !variant.available;
       addBtn.textContent = variant.available ? 'Ajouter au panier' : 'Pièce vendue';
     }
 
-    // Update hidden variant id inputs
+    const buyNowBtn = document.querySelector('#BuyNowForm [data-variant-id-buy]');
+    if (buyNowBtn) buyNowBtn.value = variant.id;
+
+    const buyNowForm = document.getElementById('BuyNowForm');
+    if (buyNowForm) buyNowForm.style.display = variant.available ? '' : 'none';
+
     document.querySelectorAll('[data-variant-id], [data-variant-id-add]').forEach(el => {
       el.value = variant.id;
     });
 
-    // Update URL without reload
     const url = new URL(window.location.href);
     url.searchParams.set('variant', variant.id);
     window.history.replaceState({}, '', url.toString());
   }
 
   formatMoney(cents) {
-    const amount = (cents / 100).toFixed(2).replace('.', ',');
-    return `${amount} €`;
+    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(cents / 100);
   }
 }
 
@@ -225,7 +364,6 @@ class CartManager {
       if (e.key === 'Escape') this.close();
     });
 
-    // Add to cart forms
     document.querySelectorAll('[data-add-to-cart-form]').forEach(form => {
       form.addEventListener('submit', e => this.onAddToCart(e, form));
     });
@@ -267,24 +405,20 @@ class CartManager {
       const res = await fetch('/cart.js');
       const cart = await res.json();
 
-      // Update count badges
       this.cartCountEls.forEach(el => {
         el.textContent = cart.item_count;
         el.style.display = cart.item_count > 0 ? '' : 'none';
       });
 
-      // Update body data attr for CSS
       document.body.dataset.cartCount = cart.item_count;
 
-      // Update subtotal
       if (this.subtotalEl) {
         this.subtotalEl.textContent = this.formatMoney(cart.total_price);
       }
 
-      // Render items
       if (this.itemsContainer) {
         if (cart.item_count === 0) {
-          this.itemsContainer.innerHTML = '<p style="font-size:0.78rem;color:#C4B8A4;letter-spacing:0.04em;padding:16px 0;">Votre panier est vide.</p>';
+          this.itemsContainer.innerHTML = '<p style="font-size:0.78rem;color:rgba(26,26,26,0.4);letter-spacing:0.04em;padding:16px 0;">Votre panier est vide.</p>';
         } else {
           this.itemsContainer.innerHTML = cart.items.map(item => this.renderItem(item)).join('');
           this.itemsContainer.querySelectorAll('[data-remove-item]').forEach(btn => {
@@ -299,24 +433,24 @@ class CartManager {
 
   renderItem(item) {
     const img = item.image
-      ? `<img src="${item.image.replace(/(\.\w+)$/, '_100x125$1')}" alt="${this.escapeHtml(item.product_title)}" style="width:70px;height:88px;object-fit:cover;background:#EBE5D9;" loading="lazy">`
+      ? `<img src="${item.image.replace(/(\.\w+)$/, '_100x125$1')}" alt="${this.escapeHtml(item.product_title)}" style="width:70px;height:88px;object-fit:cover;background:#E6E1DB;" loading="lazy">`
       : '';
 
     const variantTitle = item.variant_title && item.variant_title !== 'Default Title'
-      ? `<p style="font-size:0.68rem;color:#C4B8A4;margin-top:3px;">${this.escapeHtml(item.variant_title)}</p>`
+      ? `<p style="font-size:0.68rem;color:rgba(26,26,26,0.45);margin-top:3px;">${this.escapeHtml(item.variant_title)}</p>`
       : '';
 
     return `
-      <div style="display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(26,24,20,0.08);">
+      <div style="display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(26,26,26,0.06);">
         <a href="${item.url}">${img}</a>
         <div style="display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <a href="${item.url}" style="font-size:0.72rem;font-weight:300;letter-spacing:0.06em;text-transform:uppercase;color:#1A1814;">${this.escapeHtml(item.product_title)}</a>
+            <a href="${item.url}" style="font-size:0.72rem;font-weight:300;letter-spacing:0.06em;text-transform:uppercase;color:#1A1A1A;">${this.escapeHtml(item.product_title)}</a>
             ${variantTitle}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:0.75rem;font-weight:300;color:#1A1814;">${this.formatMoney(item.final_line_price)}</span>
-            <button data-remove-item data-item-key="${item.key}" style="font-size:0.62rem;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;color:#C4B8A4;text-decoration:underline;text-underline-offset:3px;">Retirer</button>
+            <span style="font-size:0.75rem;font-weight:300;color:#1A1A1A;">${this.formatMoney(item.final_line_price)}</span>
+            <button data-remove-item data-item-key="${item.key}" style="font-size:0.62rem;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;color:rgba(26,26,26,0.45);text-decoration:underline;text-underline-offset:3px;">Retirer</button>
           </div>
         </div>
       </div>
@@ -432,11 +566,17 @@ class CartPage {
 /* --- Init --------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
+  new LocaleSelector();
+  new MegaMenu();
+  new SearchOverlay();
   new AvailabilityToggle();
   new CollectionSort();
   new ProductGallery();
+  new ProductAccordions();
   new VariantPicker();
   new CartManager();
   new MobileMenu();
   new CartPage();
+
+  document.documentElement.classList.remove('no-js');
 });
