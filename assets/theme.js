@@ -418,7 +418,7 @@ class CartManager {
 
       if (this.itemsContainer) {
         if (cart.item_count === 0) {
-          this.itemsContainer.innerHTML = '<p style="font-size:0.78rem;color:rgba(26,26,26,0.4);letter-spacing:0.04em;padding:16px 0;">Votre panier est vide.</p>';
+          this.itemsContainer.innerHTML = '<p style="font-size:0.78rem;color:rgba(17,17,17,0.4);letter-spacing:0.04em;padding:16px 0;">Votre panier est vide.</p>';
         } else {
           this.itemsContainer.innerHTML = cart.items.map(item => this.renderItem(item)).join('');
           this.itemsContainer.querySelectorAll('[data-remove-item]').forEach(btn => {
@@ -433,24 +433,24 @@ class CartManager {
 
   renderItem(item) {
     const img = item.image
-      ? `<img src="${item.image.replace(/(\.\w+)$/, '_100x125$1')}" alt="${this.escapeHtml(item.product_title)}" style="width:70px;height:88px;object-fit:cover;background:#E6E1DB;" loading="lazy">`
+      ? `<img src="${item.image.replace(/(\.\w+)$/, '_100x125$1')}" alt="${this.escapeHtml(item.product_title)}" style="width:70px;height:88px;object-fit:cover;background:#E8E8E6;" loading="lazy">`
       : '';
 
     const variantTitle = item.variant_title && item.variant_title !== 'Default Title'
-      ? `<p style="font-size:0.68rem;color:rgba(26,26,26,0.45);margin-top:3px;">${this.escapeHtml(item.variant_title)}</p>`
+      ? `<p style="font-size:0.68rem;color:rgba(17,17,17,0.45);margin-top:3px;">${this.escapeHtml(item.variant_title)}</p>`
       : '';
 
     return `
-      <div style="display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(26,26,26,0.06);">
+      <div style="display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(17,17,17,0.06);">
         <a href="${item.url}">${img}</a>
         <div style="display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <a href="${item.url}" style="font-size:0.72rem;font-weight:300;letter-spacing:0.06em;text-transform:uppercase;color:#1A1A1A;">${this.escapeHtml(item.product_title)}</a>
+            <a href="${item.url}" style="font-size:0.72rem;font-weight:300;letter-spacing:0.06em;text-transform:uppercase;color:#111111;">${this.escapeHtml(item.product_title)}</a>
             ${variantTitle}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:0.75rem;font-weight:300;color:#1A1A1A;">${this.formatMoney(item.final_line_price)}</span>
-            <button data-remove-item data-item-key="${item.key}" style="font-size:0.62rem;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;color:rgba(26,26,26,0.45);text-decoration:underline;text-underline-offset:3px;">Retirer</button>
+            <span style="font-size:0.75rem;font-weight:300;color:#111111;">${this.formatMoney(item.final_line_price)}</span>
+            <button data-remove-item data-item-key="${item.key}" style="font-size:0.62rem;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;color:rgba(17,17,17,0.45);text-decoration:underline;text-underline-offset:3px;">Retirer</button>
           </div>
         </div>
       </div>

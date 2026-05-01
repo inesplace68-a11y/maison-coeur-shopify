@@ -14,25 +14,25 @@
         "type": "color",
         "id": "color_background",
         "label": "Fond principal",
-        "default": "#F5F0E8"
+        "default": "#F2F2F0"
       },
       {
         "type": "color",
         "id": "color_text",
-        "label": "Texte principal",
-        "default": "#1A1814"
+        "label": "Noir principal",
+        "default": "#111111"
       },
       {
         "type": "color",
-        "id": "color_accent",
-        "label": "Couleur accent (bronze)",
-        "default": "#8C6D3F"
+        "id": "color_muted",
+        "label": "Gris secondaire",
+        "default": "#BDBDBD"
       },
       {
         "type": "color",
-        "id": "color_secondary",
-        "label": "Couleur secondaire (pierre)",
-        "default": "#C4B8A4"
+        "id": "color_footer",
+        "label": "Brun profond (footer)",
+        "default": "#3B2E26"
       }
     ]
   },
