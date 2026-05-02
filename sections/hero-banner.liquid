@@ -1,3 +1,96 @@
+{%- liquid
+  assign align_items = 'flex-end'
+  if section.settings.position_verticale == 'haut'
+    assign align_items = 'flex-start'
+  elsif section.settings.position_verticale == 'centre'
+    assign align_items = 'center'
+  endif
+
+  assign justify_flex = 'center'
+  assign text_align   = 'center'
+  if section.settings.alignement_texte == 'gauche'
+    assign justify_flex = 'flex-start'
+    assign text_align   = 'left'
+  elsif section.settings.alignement_texte == 'droite'
+    assign justify_flex = 'flex-end'
+    assign text_align   = 'right'
+  endif
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} .hero {
+    align-items: {{ align_items }};
+  }
+  #shopify-section-{{ section.id }} .hero__content {
+    display: flex;
+    justify-content: {{ justify_flex }};
+    padding: 0;
+    max-width: none;
+  }
+  #shopify-section-{{ section.id }} .hero__content-inner {
+    padding: 8vh 6vw;
+    max-width: 720px;
+    width: 100%;
+    text-align: {{ text_align }};
+    color: {{ section.settings.couleur_texte }};
+  }
+  #shopify-section-{{ section.id }} .hero__title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    color: {{ section.settings.couleur_texte }};
+  }
+  #shopify-section-{{ section.id }} .hero__subtitle-wrap {
+    display: flex;
+    justify-content: {{ justify_flex }};
+  }
+  #shopify-section-{{ section.id }} .hero__subtitle {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    max-width: 540px;
+    margin-top: 1.5rem;
+    color: {{ section.settings.couleur_texte }};
+  }
+  #shopify-section-{{ section.id }} .hero__cta {
+    margin-top: 2.5rem;
+  }
+  #shopify-section-{{ section.id }} .hero__gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.45));
+    pointer-events: none;
+    z-index: 0;
+  }
+  @media (max-width: 768px) {
+    #shopify-section-{{ section.id }} .hero {
+      align-items: flex-end;
+    }
+    #shopify-section-{{ section.id }} .hero__content {
+      justify-content: center;
+    }
+    #shopify-section-{{ section.id }} .hero__content-inner {
+      text-align: center;
+      padding-left: 5vw;
+      padding-right: 5vw;
+    }
+    #shopify-section-{{ section.id }} .hero__subtitle-wrap {
+      justify-content: center;
+    }
+    #shopify-section-{{ section.id }} .hero__subtitle {
+      max-width: 100%;
+    }
+  }
+</style>
+
 <section class="hero" aria-label="Bannière principale">
 
   <div class="hero__media">
@@ -23,13 +116,27 @@
     {%- endif -%}
   </div>
 
-  {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
-    <div class="hero__content">
-      <a href="{{ section.settings.cta_url }}" class="hero__cta btn">
-        {{ section.settings.cta_label }}
-      </a>
-    </div>
+  {%- if section.settings.voile_degrade -%}
+    <div class="hero__gradient" aria-hidden="true"></div>
   {%- endif -%}
+
+  <div class="hero__content">
+    <div class="hero__content-inner">
+      {%- if section.settings.titre != blank -%}
+        <h1 class="hero__title">{{ section.settings.titre }}</h1>
+      {%- endif -%}
+      {%- if section.settings.sous_titre != blank -%}
+        <div class="hero__subtitle-wrap">
+          <p class="hero__subtitle">{{ section.settings.sous_titre }}</p>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="hero__cta btn">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
 
 </section>
 
@@ -41,6 +148,50 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image de fond (plein écran)"
+    },
+    {
+      "type": "text",
+      "id": "titre",
+      "label": "Titre principal"
+    },
+    {
+      "type": "textarea",
+      "id": "sous_titre",
+      "label": "Sous-titre"
+    },
+    {
+      "type": "select",
+      "id": "alignement_texte",
+      "label": "Alignement du texte",
+      "options": [
+        { "value": "gauche", "label": "Gauche" },
+        { "value": "centre", "label": "Centre" },
+        { "value": "droite", "label": "Droite" }
+      ],
+      "default": "centre"
+    },
+    {
+      "type": "select",
+      "id": "position_verticale",
+      "label": "Position verticale",
+      "options": [
+        { "value": "haut", "label": "Haut" },
+        { "value": "centre", "label": "Centre" },
+        { "value": "bas", "label": "Bas" }
+      ],
+      "default": "bas"
+    },
+    {
+      "type": "color",
+      "id": "couleur_texte",
+      "label": "Couleur du texte",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "voile_degrade",
+      "label": "Voile dégradé en bas (pour lisibilité)",
+      "default": true
     },
     {
       "type": "range",
