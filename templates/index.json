@@ -1,14 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero-banner",
       "settings": {
-        "overlay_opacity": 0
+        "image": "shopify://shop_images/188188F6-5F76-4B13-B3A5-AD6E09CA91B8.png",
+        "titre": "",
+        "sous_titre": "",
+        "alignement_texte": "centre",
+        "position_verticale": "bas",
+        "couleur_texte": "#ffffff",
+        "voile_degrade": true,
+        "overlay_opacity": 0,
+        "cta_label": "",
+        "cta_url": ""
       }
     },
     "featured_all": {
       "type": "featured-collection",
       "settings": {
+        "collection": "",
         "heading": "Nouvelles arrivées",
         "products_to_show": 6,
         "columns": "3",
@@ -16,5 +35,8 @@
       }
     }
   },
-  "order": ["hero", "featured_all"]
+  "order": [
+    "hero",
+    "featured_all"
+  ]
 }
