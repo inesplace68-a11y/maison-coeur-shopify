@@ -1,8 +1,7 @@
 <style>
+  :root { --logo-width: {{ section.settings.logo_width }}px; }
   @media (max-width: 768px) {
-    .site-header__logo-image {
-      max-width: 180px !important;
-    }
+    :root { --logo-width: 220px; }
   }
 </style>
 
@@ -69,7 +68,6 @@
             src="{{ section.settings.logo | img_url: '800x' }}"
             alt="{{ shop.name }}"
             class="site-header__logo-image"
-            style="max-width: {{ section.settings.logo_width }}px;"
             loading="eager"
           >
         {%- else -%}
@@ -339,10 +337,10 @@
       "type": "range",
       "id": "logo_width",
       "label": "Largeur du logo",
-      "min": 80,
-      "max": 400,
+      "min": 100,
+      "max": 600,
       "step": 10,
-      "default": 280,
+      "default": 450,
       "unit": "px"
     }
   ]

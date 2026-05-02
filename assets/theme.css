@@ -17,8 +17,7 @@
   --color-announce:     #3B2E26;
   --color-announce-text:#FFFFFF;
 
-  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, system-ui, sans-serif;
   --weight-light: 300;
 
   --letter-display: 0.35em;
@@ -64,9 +63,7 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
 ul, ol { list-style: none; }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: var(--weight-light);
   letter-spacing: var(--letter-display);
   line-height: 1.2;
 }
@@ -229,13 +226,13 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 0 18px;
+  padding: 2.5rem 0;
   max-width: var(--container-max);
   margin: 0 auto;
 }
 
 .site-header__logo-link { display: inline-block; }
-.site-header__logo-image { max-height: 42px; width: auto; margin: 0 auto; }
+.site-header__logo-image { width: var(--logo-width, 450px); height: auto; max-width: 100%; margin: 0 auto; }
 
 .site-header__logo-text {
   display: flex;
@@ -1694,6 +1691,7 @@ h1, h2, h3, h4, h5, h6 {
   .site-header__mobile-menu { display: flex; }
   .category-nav { display: none; }
   .site-header__utility { display: none; }
+  .site-header__main-inner { padding: 1.5rem 0; }
   .product-grid--3-col { grid-template-columns: repeat(2, 1fr); }
   .product-grid--4-col { grid-template-columns: repeat(2, 1fr); }
   .collection-toolbar { flex-direction: column; align-items: flex-start; gap: 12px; }
