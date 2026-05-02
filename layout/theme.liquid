@@ -31,14 +31,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Jost:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Jost:wght@300&display=swap" rel="stylesheet">
 
   {{ 'theme.css' | asset_url | stylesheet_tag }}
 </head>
 
 <body id="MainBody" class="template-{{ template | replace: '.', '-' | replace: '/', '-' }}" data-cart-count="{{ cart.item_count }}">
 
-  {%- section 'announcement-bar' -%}
+  {%- comment -%}{%- section 'announcement-bar' -%}{%- endcomment -%}
   {%- section 'header' -%}
 
   <main id="MainContent" role="main" tabindex="-1">

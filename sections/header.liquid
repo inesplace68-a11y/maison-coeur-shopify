@@ -1,3 +1,11 @@
+<style>
+  @media (max-width: 768px) {
+    .site-header__logo-image {
+      max-width: 180px !important;
+    }
+  }
+</style>
+
 <header class="site-header" role="banner" data-header>
 
   <!-- Ligne 1 : sélecteur pays/devise -->
@@ -58,9 +66,10 @@
       <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name }}">
         {%- if section.settings.logo != blank -%}
           <img
-            src="{{ section.settings.logo | img_url: '400x' }}"
+            src="{{ section.settings.logo | img_url: '800x' }}"
             alt="{{ shop.name }}"
             class="site-header__logo-image"
+            style="max-width: {{ section.settings.logo_width }}px;"
             loading="eager"
           >
         {%- else -%}
@@ -325,6 +334,16 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Logo (laissez vide pour le nom textuel)"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Largeur du logo",
+      "min": 80,
+      "max": 400,
+      "step": 10,
+      "default": 280,
+      "unit": "px"
     }
   ]
 }
