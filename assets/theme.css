@@ -21,13 +21,13 @@
   --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
   --weight-light: 300;
 
-  --fs-xs:   0.75rem;
-  --fs-sm:   0.8125rem;
-  --fs-base: 0.9375rem;
-  --fs-md:   1rem;
+  --fs-xs:   0.8125rem;
+  --fs-sm:   0.9375rem;
+  --fs-base: 1rem;
+  --fs-md:   1.125rem;
   --fs-lg:   1.5rem;
-  --fs-xl:   2.25rem;
-  --fs-2xl:  4rem;
+  --fs-xl:   2.5rem;
+  --fs-2xl:  4.5rem;
 
   --ls-tight:   -0.01em;
   --ls-normal:  0;
@@ -39,9 +39,9 @@
   --letter-nav:     0.3em;
   --letter-body:    0.04em;
 
-  --container-max: 1600px;
+  --container-max: 1800px;
   --container-pad: clamp(20px, 4vw, 60px);
-  --container-padding: 4rem;
+  --container-padding: 3rem;
   --container-padding-mobile: 1.5rem;
 
   --space-xs: 0.5rem;
@@ -380,7 +380,7 @@ h1, h2, h3, h4, h5, h6 {
   font-style: normal;
   font-size: var(--fs-sm);
   font-weight: 400;
-  letter-spacing: var(--ls-widest);
+  letter-spacing: var(--ls-wider);
   text-transform: uppercase;
   color: var(--color-muted);
   border-bottom: 1px solid transparent;
@@ -1305,15 +1305,20 @@ h1, h2, h3, h4, h5, h6 {
 
 .site-footer {
   background: var(--color-footer);
-  padding: var(--space-xl) var(--container-padding) var(--space-md);
+  width: 100%;
+  padding: 5rem 0 3rem;
+}
+
+.site-footer__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
 }
 
 .site-footer__grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1.5fr;
-  gap: var(--space-lg);
-  max-width: var(--container-max);
-  margin: 0 auto;
+  gap: 4rem;
   padding-bottom: var(--space-lg);
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
@@ -1321,12 +1326,11 @@ h1, h2, h3, h4, h5, h6 {
 .site-footer__col-title {
   font-family: var(--font-sans);
   font-size: var(--fs-xs);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: var(--ls-widest);
   text-transform: uppercase;
   color: var(--color-footer-muted);
   margin-bottom: 1.5rem;
-  opacity: 0.8;
 }
 
 .site-footer__col-list { display: flex; flex-direction: column; }
@@ -1337,9 +1341,8 @@ h1, h2, h3, h4, h5, h6 {
   font-size: var(--fs-sm);
   font-weight: 300;
   letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
   color: var(--color-footer-text);
-  line-height: 2.2;
+  line-height: 2;
   transition: opacity var(--transition);
 }
 
@@ -1423,8 +1426,7 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  max-width: var(--container-max);
-  margin: var(--space-md) auto 0;
+  margin-top: var(--space-md);
   padding-top: var(--space-sm);
   border-top: 1px solid rgba(255,255,255,0.1);
 }
