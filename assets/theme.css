@@ -24,7 +24,7 @@
   --letter-nav:     0.3em;
   --letter-body:    0.04em;
 
-  --container-max: 1320px;
+  --container-max: 1440px;
   --container-pad: clamp(20px, 4vw, 60px);
   --grid-gap:      2px;
   --transition:    200ms ease;
@@ -162,9 +162,9 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.55rem;
+  font-size: 0.85rem;
   font-weight: var(--weight-light);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
   padding: 3px 0;
@@ -266,8 +266,10 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-50%);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1.25rem;
 }
+
+.site-header__action svg { width: 1.4rem; height: 1.4rem; }
 
 .site-header__action {
   display: flex;
@@ -331,6 +333,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 2.5rem;
 }
 
 .category-nav__item {
@@ -340,10 +343,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .category-nav__link {
   display: inline-block;
-  padding: 0.2rem 22px 0.4rem;
-  font-size: 0.56rem;
+  padding: 0.2rem 0 0.4rem;
+  font-size: 0.95rem;
   font-weight: var(--weight-light);
-  letter-spacing: var(--letter-display);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-muted);
   border-bottom: 1px solid transparent;
@@ -1229,21 +1232,21 @@ h1, h2, h3, h4, h5, h6 {
 
 .site-footer {
   background: var(--color-footer);
-  padding: 64px 0 0;
+  padding: 4rem 0 2rem;
 }
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1.6fr;
-  gap: 48px;
+  grid-template-columns: 1fr 1fr 1fr 1.5fr;
+  gap: 3rem;
   padding-bottom: 56px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .site-footer__col-title {
-  font-size: 0.52rem;
+  font-size: 0.85rem;
   font-weight: var(--weight-light);
-  letter-spacing: var(--letter-display);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--color-footer-muted);
   margin-bottom: 20px;
@@ -1253,7 +1256,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .site-footer__col-link {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.9rem;
   font-weight: var(--weight-light);
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -1696,7 +1699,7 @@ h1, h2, h3, h4, h5, h6 {
   .product-grid--4-col { grid-template-columns: repeat(2, 1fr); }
   .collection-toolbar { flex-direction: column; align-items: flex-start; gap: 12px; }
   .collection-toolbar__right { flex-wrap: wrap; gap: 16px; width: 100%; justify-content: space-between; }
-  .site-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .site-footer__grid { grid-template-columns: 1fr; gap: 2rem; }
   .hero { min-height: 80vh; }
 }
 
