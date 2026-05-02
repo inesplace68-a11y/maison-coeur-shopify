@@ -7,86 +7,87 @@
 
 <header class="site-header" role="banner" data-header>
 
-  <!-- Ligne 1 : sélecteur pays/devise -->
-  <div class="site-header__utility">
-    <div class="site-header__utility-inner">
-      {% form 'localization', id: 'LocalizationFormHeader' %}
-        <div class="site-header__localization" data-localization>
-          <button
-            type="button"
-            class="site-header__locale-btn"
-            aria-expanded="false"
-            aria-haspopup="listbox"
-            data-locale-btn
-          >
-            <span class="site-header__locale-flag" aria-hidden="true">&#127757;</span>
-            <span class="site-header__locale-info">
-              {{- localization.country.currency.iso_code -}}&ensp;—&ensp;{{- localization.country.name -}}
-            </span>
-            <svg width="8" height="5" viewBox="0 0 8 5" fill="none" aria-hidden="true">
-              <path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1" fill="none"/>
-            </svg>
-          </button>
-          <div class="site-header__locale-dropdown" data-locale-dropdown role="listbox" aria-hidden="true">
-            {% for country in localization.available_countries %}
-              <button
-                type="submit"
-                name="country_code"
-                value="{{ country.iso_code }}"
-                class="site-header__locale-option{% if country.iso_code == localization.country.iso_code %} is-active{% endif %}"
-                role="option"
-              >
-                {{- country.currency.iso_code -}}&ensp;—&ensp;{{- country.name -}}
-              </button>
-            {% endfor %}
+  <!-- Header principal : 3 zones -->
+  <div class="site-header__bar">
+    <div class="site-header__bar-inner">
+
+      <!-- Zone gauche : devise -->
+      <div class="site-header__zone site-header__zone--left">
+        {% form 'localization', id: 'LocalizationFormHeader' %}
+          <div class="site-header__localization" data-localization>
+            <button
+              type="button"
+              class="site-header__locale-btn"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              data-locale-btn
+            >
+              <span class="site-header__locale-flag" aria-hidden="true">&#127757;</span>
+              <span class="site-header__locale-info">
+                {{- localization.country.currency.iso_code -}}&ensp;—&ensp;{{- localization.country.name -}}
+              </span>
+              <svg width="8" height="5" viewBox="0 0 8 5" fill="none" aria-hidden="true">
+                <path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1" fill="none"/>
+              </svg>
+            </button>
+            <div class="site-header__locale-dropdown" data-locale-dropdown role="listbox" aria-hidden="true">
+              {% for country in localization.available_countries %}
+                <button
+                  type="submit"
+                  name="country_code"
+                  value="{{ country.iso_code }}"
+                  class="site-header__locale-option{% if country.iso_code == localization.country.iso_code %} is-active{% endif %}"
+                  role="option"
+                >
+                  {{- country.currency.iso_code -}}&ensp;—&ensp;{{- country.name -}}
+                </button>
+              {% endfor %}
+            </div>
           </div>
-        </div>
-      {% endform %}
-    </div>
-  </div>
+        {% endform %}
+      </div>
 
-  <!-- Ligne 2 : logo centré + icônes -->
-  <div class="site-header__main">
-    <div class="site-header__main-inner">
+      <!-- Zone centre : logo + bouton mobile -->
+      <div class="site-header__zone site-header__zone--center">
+        <button
+          class="site-header__mobile-menu"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="MobileMenu"
+        >
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="0" y1="1" x2="20" y2="1"/>
+            <line x1="0" y1="6" x2="20" y2="6"/>
+            <line x1="0" y1="11" x2="20" y2="11"/>
+          </svg>
+        </button>
+        <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name }}">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | img_url: '800x' }}"
+              alt="{{ shop.name }}"
+              class="site-header__logo-image"
+              loading="eager"
+            >
+          {%- else -%}
+            <div class="site-header__logo-text">
+              <span class="site-header__shop-name">MAISON COEUR</span>
+              <span class="site-header__shop-sub">Paris&ensp;&mdash;&ensp;Est.&nbsp;2019</span>
+            </div>
+          {%- endif -%}
+        </a>
+      </div>
 
-      <button
-        class="site-header__mobile-menu"
-        aria-label="Ouvrir le menu"
-        aria-expanded="false"
-        aria-controls="MobileMenu"
-      >
-        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-          <line x1="0" y1="1" x2="20" y2="1"/>
-          <line x1="0" y1="6" x2="20" y2="6"/>
-          <line x1="0" y1="11" x2="20" y2="11"/>
-        </svg>
-      </button>
-
-      <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name }}">
-        {%- if section.settings.logo != blank -%}
-          <img
-            src="{{ section.settings.logo | img_url: '800x' }}"
-            alt="{{ shop.name }}"
-            class="site-header__logo-image"
-            loading="eager"
-          >
-        {%- else -%}
-          <div class="site-header__logo-text">
-            <span class="site-header__shop-name">MAISON COEUR</span>
-            <span class="site-header__shop-sub">Paris&ensp;&mdash;&ensp;Est.&nbsp;2019</span>
-          </div>
-        {%- endif -%}
-      </a>
-
-      <div class="site-header__actions">
+      <!-- Zone droite : actions -->
+      <div class="site-header__zone site-header__zone--right">
         <button class="site-header__action" aria-label="Rechercher" data-search-toggle>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/>
             <path d="M21 21l-4.35-4.35"/>
           </svg>
         </button>
         <button class="site-header__action site-header__cart-btn" aria-label="Ouvrir le panier" data-cart-toggle>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
             <line x1="3" y1="6" x2="21" y2="6"/>
             <path d="M16 10a4 4 0 01-8 0"/>
