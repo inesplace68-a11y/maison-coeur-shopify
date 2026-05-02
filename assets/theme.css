@@ -17,7 +17,8 @@
   --color-announce:     #3B2E26;
   --color-announce-text:#FFFFFF;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, system-ui, sans-serif;
   --weight-light: 300;
 
   --letter-display: 0.35em;
@@ -63,7 +64,9 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
 ul, ol { list-style: none; }
 
 h1, h2, h3, h4, h5, h6 {
-  font-weight: var(--weight-light);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
   letter-spacing: var(--letter-display);
   line-height: 1.2;
 }
